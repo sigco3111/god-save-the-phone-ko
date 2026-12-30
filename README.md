@@ -6,6 +6,10 @@
 
 > **비공식 한국어판입니다.** 원작 *God Save the Phone* 은 **jcobjai** 님이 만들었고 [github.com/jcobjai/god-save-the-phone](https://github.com/jcobjai/god-save-the-phone) 에서 원문을, [zenycat.co.uk/god-save-the-phone](https://zenycat.co.uk/god-save-the-phone/) 에서 원작을 직접 플레이할 수 있습니다. 이 저장소는 원작을 한국어로 옮긴 팬 번역판이며, 원작자와 공식적인 관련이 없습니다. 원작자가 요청하면 즉시 비공개로 전환합니다.
 
+![런던 소호의 거리. 라이더가 자전거를 타고 나아가고, 화면 위에는 한국어 HUD가 떠 있다](docs/pictures/ko-play.png)
+
+*한국어판 실행 화면: 방송 채널 표시, 맡긴 돈, 부스트, 컨디션, 속보 자막까지 모두 한국어입니다.*
+
 ![보도 위에서 지나가는 사람의 휴대폰을 챙기는 라이더](public/share.jpg)
 
 | | |
