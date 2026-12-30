@@ -1,129 +1,121 @@
-# God Save the Phone
+# 갓 세이브 더 폰 · 한국어판
 
-A state occasion about petty theft.
+**사소한 절도에 관한 국가적 행사.** 남의 것이라고 여겨지는 자전거를 타고 런던 한 조각을 달리며 휴대폰을 챙기고, 아직 볼펜을 찾고 있는 시티 패트롤을 따돌리는 브라우저 게임입니다. 휴대폰 한 대가 사라질 때마다 합창단이 애도를 표합니다.
 
-Ride a bicycle believed to be somebody else's through a slice of London, take phones, and lose a City Patrol that is still looking for a pen. A choir mourns every handset.
+**바로 플레이: https://sigco3111.github.io/god-save-the-phone-ko/** — 설치도, 계정도 필요 없습니다. 컴퓨터와 휴대폰 브라우저에서 무료로 실행됩니다.
 
-**Play it: https://zenycat.co.uk/god-save-the-phone/** Free, in the browser, on a computer or a phone. Nothing to install and no account.
+> **비공식 한국어판입니다.** 원작 *God Save the Phone* 은 **jcobjai** 님이 만들었고 [github.com/jcobjai/god-save-the-phone](https://github.com/jcobjai/god-save-the-phone) 에서 원문을, [zenycat.co.uk/god-save-the-phone](https://zenycat.co.uk/god-save-the-phone/) 에서 원작을 직접 플레이할 수 있습니다. 이 저장소는 원작을 한국어로 옮긴 팬 번역판이며, 원작자와 공식적인 관련이 없습니다. 원작자가 요청하면 즉시 비공개로 전환합니다.
 
-![The rider takes a phone from somebody on the pavement](public/share.jpg)
+![보도 위에서 지나가는 사람의 휴대폰을 챙기는 라이더](public/share.jpg)
 
 | | |
 | --- | --- |
-| ![A hop and a full turn over Oxford Street](public/assets/howto/flip.jpg) | ![Versus: a stunt has knocked a rival off, for three phones](docs/pictures/versus.jpg) |
-| ![Banking the phones in the cyan ring](public/assets/howto/bank.jpg) | ![A station of the invented Deep Line at night](docs/pictures/night.jpg) |
+| ![옥스퍼드 스트리트 위에서 홉과 한 바퀴](public/assets/howto/flip.jpg) | ![대전: 상대를 넘어뜨려 휴대폰 세 대를 가져온 순간](docs/pictures/versus.jpg) |
+| ![청록 링 안에서 휴대폰을 맡기는 장면](public/assets/howto/bank.jpg) | ![밤의 딥 라인 역](docs/pictures/night.jpg) |
 
-Built for the Starfield Labs Ultimate AI Game Hackathon by one person and Claude Code.
+*위 이미지는 원작 README의 자료입니다(원작 자료). 이 저장소의 실행 화면 캡처는 별도로 올리지 않았습니다.*
 
-## Run it
+## 게임 소개
 
-You need [Node.js](https://nodejs.org) 22.12 or later in the 22 line, or 24. No keys, accounts or downloads beyond `npm install`: the city, people and sound are in the repository.
+- **배경은 실제 런던입니다.** 소호, 세븐다이얼스, 코벤트 가든 일대의 도로, 건물 외곽선과 높이를 OpenStreetMap 데이터에서 가져와 3D 도시로 굽습니다. 상점 간판, 초크보드, 가로등, 사람과 차량은 코드로 그립니다.
+- **세 가지 모드.** 튜토리얼(열 단계를 하나씩 보여준 뒤 직접 해보기), 자유 주행(시간 제한 없이 훔치고 맡기고 쓰기), 대전(3분 20초, 상대 1~3명과 휴대폰 개수 겨루기).
+- **경찰이 진짜로 추적합니다.** 별이 오를수록 도보 경관, 오토바이, 차량, 개, 헬기가 차례로 붙습니다. 시야에서 벗어나 숨으면 별이 사라지고, 골목과 딥 라인(지하철)이 도망치는 길이 됩니다.
+- **수배 중에도 할 일이 있습니다.** 형광 조끼, 바나나 껍질, 크리켓 공, 비둘기, 만인의 손 같은 아이템 아홉 종, 탈것 네 대와 업그레이드, 베이프와 에너지 드링크, 음식으로 회복하는 컨디션, 배달 조끼와 옷가게 변장.
+- **방송으로 진행됩니다.** 가상의 공영방송 '시빅 원'이 플레이 내내 생중계합니다. 해설자가 상황마다 말을 걸고, 화면 아래로는 속보가 흐릅니다.
+- **웃깁니다.** 거리 사람들의 외침, 경찰 무전, 해설자의 건조한 농담까지 전부 대사가 붙어 있습니다.
+
+## 한국어판에서 옮긴 것
+
+원작의 텍스트 약 700개를 한국어로 옮겼습니다.
+
+- 메뉴, 일시정지, 설정, 크레딧, 결과 화면
+- HUD(맡긴 돈, 가방, 패트롤 관심도, 컨디션, 부스트, 아이템)와 라디오/자막
+- 튜토리얼 열 단계, 배우기 카드 일곱 종, 플레이 방법 네 페이지(그림 속 라벨 포함)
+- 해설자 중계 멘트, 속보 헤드라인, 거리 사람들과 경찰의 대사
+- 미션 제목·브리핑·목표·실패 사유
+- 탈것 네 대와 업그레이드, 아이템 아홉 종, 상점 안내문과 변장 설명
+
+**그대로 둔 것:**
+
+- 런던 지명(소호, 옥스퍼드 스트리트, 세븐다이얼스 등)과 가게 상호, 건물에 그려진 간판. 배경이 런던이라 원작의 표기를 유지했습니다.
+- **음성은 영어 원본입니다.** 원작에는 대사 113개가 실제 음성으로 들어 있고, 합창단 노래도 영어 가사입니다. 이 판은 음성을 새로 녹음하지 않았고, 화면에는 한국어 자막이 함께 나옵니다.
+- 한국어 글꼴로 **Pretendard**(SIL Open Font License 1.1)를 추가했습니다. 라틴 문자는 원작 서체를 그대로 쓰고, 한글만 Pretendard로 표시됩니다.
+
+## 플레이 방법
+
+1. **휴대폰을 가져옵니다.** 다이아몬드 표시가 있는 사람 옆으로 바짝 붙어 E(패드 RB)를 누릅니다.
+2. **맡깁니다.** 청록 링 안에 서서 F(패드 LB)를 길게 누릅니다. 맡긴 휴대폰은 뺏기지 않습니다.
+3. **탈것을 삽니다.** 노란 링 앞에서 F를 길게 눌러 상점을 열고, 돈이 모이면 더 빠른 탈것으로 바꿉니다.
+4. **패트롤을 따돌립니다.** 시야에서 벗어나 별이 사라질 때까지 숨습니다. 골목과 딥 라인이 유리합니다.
+
+| 조작 | 키보드 | 패드 |
+| --- | --- | --- |
+| 전진 / 브레이크 | W / S | RT / LT |
+| 조향 | A / D | 왼쪽 스틱 |
+| 휴대폰 가져오기 | E | RB |
+| 사용(맡기기·상점, 길게) | F | LB |
+| 부스트(길게) | Shift | X |
+| 홉(톡) / 한 바퀴(길게) | Space | B |
+| 아이템 사용 | X | 십자 아래 |
+| 핸드브레이크 | Q | A |
+| 뒤돌아보기 | C | Y |
+| 베이프 | V | 십자 위 |
+| 빠져나오기 | R | Back |
+| 일시정지 | Esc | Start |
+
+휴대폰에서는 자전거가 알아서 나아갑니다. 화면 아무 데나 손가락을 밀어 방향을 잡고, 뒤로 당겨 브레이크를 잡습니다. 나머지는 화면 버튼으로 합니다. 자세한 그림은 게임 안의 **플레이 방법**에 있습니다.
+
+## 실행과 빌드
+
+Node.js 22.12 이상(22 계열) 또는 24가 필요합니다. 도시, 사람, 소리는 저장소에 들어 있어서 `npm install` 말고는 받을 것이 없습니다.
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:5173
 ```
 
-Then open http://localhost:5173.
-
-| Command | What it does |
+| 명령 | 하는 일 |
 | --- | --- |
-| `npm run build` | Checks the types and builds the site into `dist/` |
-| `npm run preview` | Serves that build at http://localhost:4175 |
-| `npm test` | The tests |
-| `npm run typecheck` | Types only |
+| `npm run build` | 타입 검사 후 `dist/`로 빌드 |
+| `npm run preview` | 빌드 결과를 http://localhost:4175 에서 확인 |
+| `npm test` | 테스트 실행 (533개 테스트 파일) |
+| `npm run typecheck` | 타입 검사만 |
+| `npm run bake-map` | `data/`의 지도 데이터로 도시를 다시 굽기 |
 
-Rebuilding the city, people or vehicles is only needed to change them. `npm run bake-map` makes the city from the map data in `data/`. The people and vehicles need Blender (`scripts/people/`, `scripts/vehicles/`).
+GitHub Pages 같은 하위 경로에 올릴 때는 상대 경로(`base: './'`)로 빌드되므로 그대로 올리면 됩니다. 공유 카드의 주소는 `SITE_URL` 환경 변수로 지정합니다.
 
-## How to play
+```bash
+SITE_URL=https://sigco3111.github.io/god-save-the-phone-ko/ npm run build
+```
 
-1. **Take a phone.** Ride close to somebody under a diamond and press E.
-2. **Bank it.** Stop in a cyan ring and hold F. Banked phones are safe.
-3. **Buy a better ride** with the money, where the ring is yellow.
-4. **Lose the Patrol.** Get out of sight and stay there until the stars go.
+## 기술 상세
 
-| Mode | |
-| --- | --- |
-| Tutorial | Ten short parts, each shown before you try it |
-| Free Roam | No clock. Take, bank, sell, spend. The more you carry, the sooner you are noticed |
-| Versus | Three minutes and twenty seconds against one to three computer riders. Most phones in the bag wins |
+**스택.** TypeScript 7.0, Vite 8.4, Three.js 0.187, Rapier 0.21(충돌), Howler.js 2.2(소리), Vitest 5.1(테스트). 게임 엔진도, UI 프레임워크도 쓰지 않았습니다. 소스는 `src/` 아래 TypeScript 파일 568개, 약 9만 5천 줄입니다.
 
-| | Keyboard | Gamepad |
-| --- | --- | --- |
-| Go, brake | W, S | RT, LT |
-| Steer | A, D | Left stick |
-| Take a phone | E | RB |
-| Use: bank, shops (hold) | F | LB |
-| Boost (hold) | Shift | X |
-| Hop (tap), one wheel (hold) | Space | B |
-| Use an item | X | D-pad down |
-| Handbrake | Q | A |
-| Look back | C | Y |
-| Pause | Esc | Start |
+**구조.**
 
-On a phone the bicycle goes by itself: slide a finger anywhere to steer, pull back to brake, and use the buttons for the rest. "How to play" in the menu shows it all in pictures.
+- `src/sim/` — 규칙. 60분의 1초 단위로 도는 순수 로직이고 그리는 일은 모릅니다. 난수는 시드를 쓰는 생성기라서 같은 주행을 테스트에서 다시 만들 수 있습니다.
+- `src/render/`, `src/slice/`, `src/gfx/` — 그리는 일. `src/slice/`는 옥스퍼드 스트리트 한 구간을 아주 세밀하게 만든 장면으로, 카메라에 가까운 상점 앞면을 일꾼 스레드가 다시 만들어 서서히 겹쳐 보여줍니다.
+- `src/map/` — 지도. `scripts/bake-map.ts`가 OpenStreetMap 데이터를 도시 모델, 부딪히는 벽, 차도와 보도 네트워크로 미리 구워 `public/assets/map/`에 넣습니다.
+- `src/ui/` — 화면. HUD, 메뉴, 라디오 자막, 방송 해설, 레이더.
+- `src/people/`, `src/traffic/`, `src/police/` — 사람, 차량, 패트롤. 대전의 상대 라이더도 플레이어와 똑같은 조작을 씁니다.
 
-## How AI was used
+**도시와 사람.** 건물 외곽선과 높이는 OpenStreetMap에서, 사람 모델과 동작은 Microsoft Rocketbox(MIT)에서 왔습니다. 상점 간판의 글자는 SIL Open Font License 서체 35종의 외곽선으로 그립니다. 모든 상호와 인물은 허구입니다.
 
-AI made most of this game. A person decided what it should be, rode it, and said what was wrong with it.
+**소리.** 합창 네 곡과 노래 세 마디는 ElevenLabs Music, 대사와 효과음 113개는 Seed Audio, 충돌음 24개는 Mirelo로 만들었고, 짧은 곡은 MuseScore_General 사운드폰트로 연주합니다. 플레이 중에는 어떤 AI 서비스도 호출하지 않습니다.
 
-| Tool | What it did |
-| --- | --- |
-| **Claude Code** (Claude Fable 5.2, Opus 5.5 and Opus 5.6) | Wrote the code: the game, the tests, the program that turns map data into a city, and the Blender scripts that sculpt the cab, van and bus and prepare the people. All 969 commits up to 28 December 2026 were made with it: 92 with Fable 5.2, 124 with Opus 5.5 and 753 with Opus 5.6 |
-| **ElevenLabs Music v2.5**, through Higgsfield | The royal choir: four pieces of music that follow how wanted you are, and three sung stings, to lyrics written for the game |
-| **Seed Audio 1.0**, through Higgsfield | All the spoken lines, and most of the recorded effects: 113 sounds |
-| **Mirelo**, through Higgsfield | 24 crash sounds |
+**빌드 결과.** 521개 파일, 약 77.5MB. 지도 모델은 gzip으로 압축해 `city.bin`으로 내보내고, 라이선스 전문은 빌드할 때 `licences.txt`로 함께 넣습니다.
 
-There are no AI-made pictures in the game. The streets, shopfronts and signs are drawn by code. No AI service is called while you play: the rivals, the Patrol and the crowd follow ordinary rules, in `src/sim/`.
+## 크레딧과 라이선스
 
-**How the work was run.** [CLAUDE.md](CLAUDE.md) is the file Claude Code read at the start of each session: what the game is, how it is put together, and what it must never do. [.claude/agents](.claude/agents) has four helpers with one job each: one files feedback as tasks, one researches, one checks each change against the game's rules, and one tests. A task went through building, checking and testing, and then waited for a person to ride it.
+**원작:** *God Save the Phone* — jcobjai ([저장소](https://github.com/jcobjai/god-save-the-phone), [플레이](https://zenycat.co.uk/god-save-the-phone/)). 이 한국어판의 코드, 그림, 소리는 모두 원작에서 왔습니다.
 
-Every sound and its source is in [AUDIO_SOURCES.md](AUDIO_SOURCES.md).
+**지도 데이터:** OpenStreetMap, © OpenStreetMap 기여자, Open Database License(ODbL) 1.0. `data/`와 `public/assets/map/`의 지도 데이터는 ODbL을 따릅니다.
 
-## How it is built
+**라이브러리:** Three.js(MIT), Rapier(Apache-2.0), Howler.js(MIT), Microsoft Rocketbox(MIT). 그 밖의 모델과 텍스처, 서체, 소리 출처는 원작의 [ATTRIBUTION.md](ATTRIBUTION.md)와 [AUDIO_SOURCES.md](AUDIO_SOURCES.md)에 정리되어 있습니다.
 
-TypeScript, [Vite](https://vite.dev), [Three.js](https://threejs.org), [Rapier](https://rapier.rs) for collisions, [Howler.js](https://howlerjs.com) for sound and [Vitest](https://vitest.dev) for tests. No game engine and no interface framework.
+**서체:** 원작이 쓰는 35종은 SIL Open Font License 1.1이고, 이 판이 추가한 **Pretendard**도 같은 라이선스입니다(`public/assets/fonts/Pretendard-OFL.txt`).
 
-- **The city is real.** Streets, building outlines and heights for Soho, Seven Dials and Covent Garden come from OpenStreetMap. `scripts/bake-map.ts` turns them into a model, walls to bump into, and a network of roads and pavements, before the game is ever run.
-- **The rules are kept apart from the picture.** `src/sim/` moves on 60 times a second and knows nothing about drawing. Chance comes from a seeded generator, so the same ride can be repeated in a test.
-- **The street near you is built as you ride.** Shopfronts close to the camera are rebuilt in detail by background workers and fade in over the simpler city.
-- **A rival has your controls and nothing else.** In Versus each computer rider presses the same keys as a player.
-- **A phone gets the same picture, made smaller.** `src/core/device.ts` decides once, and gives way step by step if the phone struggles.
+**원작의 권리:** 원작 README는 게임 자체의 코드, 그림, 소리에 오픈소스 라이선스를 부여하지 않았다고 밝히고 있습니다. 이 한국어판은 그 점을 알리고 원작자에게 크레딧을 표기하는 비공식 판이며, 원작자가 요청하면 비공개로 전환합니다.
 
-| Folder | What is there |
-| --- | --- |
-| `src/sim/` | The rules: bicycle, crowd, theft, Patrol, items, stunts, Versus |
-| `src/render/`, `src/gfx/`, `src/slice/`, `src/people/` | The picture: camera, light, detailed streets, people |
-| `src/ui/` | Menus, radar, the broadcast on screen, touch controls |
-| `src/audio/` | Sound |
-| `src/map/`, `scripts/` | The map, and everything made before the game is run |
-| `src/config.ts` | The numbers that can be tuned |
-| `tests/` | The tests |
-
-Measured speeds are in [PERFORMANCE.md](PERFORMANCE.md).
-
-## What was reused
-
-Built from scratch for this hackathon.
-
-This repository is a clean copy without the working history, because the history holds about 1.4 GB of test pictures and old builds of the city. The planning notes and test pictures are not here either, so some files mention a `docs/` or `playtest/` page that is missing.
-
-Not made for this game, and used under their own licences:
-
-- Map data: OpenStreetMap
-- People and how they move: Microsoft Rocketbox
-- Cars, box truck, Patrol motorbike and a garden sprayer: free models from Sketchfab, changed for the game
-- Thirteen wall and ground photographs: Poly Haven
-- The outlines of the letters on shop signs: open-licence typefaces
-- The instruments in the short tunes: the MuseScore_General soundfont
-- The libraries named above
-
-## Credits and licences
-
-Map data from OpenStreetMap, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the Open Database License. The map data in `data/` and `public/assets/map/` stays under that licence.
-
-Everybody else is credited, with licences, in [ATTRIBUTION.md](ATTRIBUTION.md).
-
-No open-source licence has been given to the game's own code, art and sound.
-
-The City Patrol, Civic One, the Deep Line and every shop are invented. The phones were never recovered.
+**원문 README:** 영어 원문은 [README.en.md](README.en.md)에 그대로 남겨 두었습니다.
