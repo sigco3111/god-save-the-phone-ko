@@ -1,0 +1,1 @@
+export{C as People,w as Person,T as Rig,E as coarseShadows,D as crowdShapes,O as finish,k as outfitShapes,A as shapes,j as stand}from"./Game-1oxSzjxT.js";
