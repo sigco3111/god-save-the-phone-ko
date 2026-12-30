@@ -154,19 +154,19 @@ const WEST_END: TheMap = {
   tags: { 633220239: { 'building:material': 'stone' }, 633220238: { 'building:material': 'stone', height: '4.5' } },
   split: 340,
   closed: {
-    west: ['Mayfair has asked not to be visited. The phones are all behind you.', 'West of here everything costs more. You would be stealing at a loss.', 'The road to Mayfair is being resurfaced in something nicer. Turn round.'],
-    north: ['Fitzrovia is resting. Kindly be a nuisance in the other direction.', 'These works were finished in 1998. We have grown fond of the barriers.', 'Nothing north of here has been unattended for years. Try Soho.'],
-    south: ['Piccadilly is shut for a procession. Nobody has seen it, which is how you know it is royal.', 'South of here the phones are on lanyards. Soho is behind you.', 'The hole is on loan from another borough. Please go round, the other way.'],
-    east: ['Kingsway is being widened for ceremonial purposes. Please go back the way you came.', 'Past here are lawyers. They also have phones. Leave them be.', 'The Strand is shut. It has been on strike since the trams.'],
-    northEast: ['Bloomsbury is reading. Kindly keep the noise down and the bicycle south.', 'The museum has enough things that belonged to other people.', 'Holborn has been told about you. It is not impressed.'],
-    southEast: ['The river is that way, and it is not open to bicycles. Back to the piazza.', 'Trafalgar Square is full of pigeons on official business.', 'The Strand is shut for a procession. Nobody has seen it, which is how you know it is royal.'],
+    west: ['메이페어는 방문을 사양한다고 전해왔습니다. 휴대폰은 모두 뒤쪽에 있습니다.', '이 서쪽은 모든 것이 더 비쌉니다. 훔쳐도 손해입니다.', '메이페어로 가는 길은 더 좋은 것으로 재포장 중입니다. 돌아가십시오.'],
+    north: ['피츠로비아는 쉬는 중입니다. 성가시게 굴려면 반대쪽으로 가십시오.', '이 공사는 1998년에 끝났습니다. 우리는 이 바리케이드가 좋아졌습니다.', '이 북쪽은 수년째 아무도 방치된 적이 없습니다. 소호로 가십시오.'],
+    south: ['피카딜리는 행렬 때문에 통제 중입니다. 아무도 그 행렬을 본 적이 없는데, 그게 왕실 행렬이라는 증거입니다.', '이 남쪽은 휴대폰이 목걸이에 달려 있습니다. 소호는 뒤쪽입니다.', '저 구덩이는 다른 자치구에서 빌려온 것입니다. 반대쪽으로 돌아가십시오.'],
+    east: ['킹스웨이는 의전을 위해 확장 중입니다. 오신 길로 돌아가십시오.', '이 너머는 변호사들입니다. 그들도 휴대폰이 있습니다. 그냥 두십시오.', '스트랜드는 통제 중입니다. 노면전차 때부터 파업 중입니다.'],
+    northEast: ['블룸스버리는 독서 중입니다. 조용히 하시고 자전거는 남쪽으로.', '박물관에는 남의 것이었던 물건이 충분히 많습니다.', '홀본은 당신에 대해 전해 들었습니다. 별로 감동하지 않았습니다.'],
+    southEast: ['강은 저쪽이고, 자전거는 들어갈 수 없습니다. 광장으로 돌아가십시오.', '트라팔가 광장은 공무 중인 비둘기로 가득합니다.', '스트랜드는 행렬 때문에 통제 중입니다. 아무도 그 행렬을 본 적이 없는데, 그게 왕실 행렬이라는 증거입니다.'],
   },
 };
 
 const SOHO: District = {
   id: 'soho',
-  title: 'Soho and Oxford Street',
-  short: 'Soho',
+  title: '소호와 옥스퍼드 스트리트',
+  short: '소호',
   spawns: ['Oxford Circus', 'Tottenham Court Road', 'Soho Square', 'Golden Square'],
   fountain: 'Soho Square',
   // On Oxford Street itself, east of the Circus, with the crowd and no traffic (it is a people street).
@@ -174,15 +174,15 @@ const SOHO: District = {
     tutorial: { road: 'Oxford Street', from: 'Oxford Circus', ahead: 30, toward: Math.PI / 2 },
     free: { road: 'Oxford Street', from: 'Oxford Circus', ahead: 30, toward: Math.PI / 2 },
   },
-  local: [['A fine {day} here in Soho.', 'The bicycle is believed to be somebody else’s.']],
-  ticker: ['Oxford Street to remain busy until further notice', 'Cones on Regent Street enter eleventh year', 'Pigeon still on Soho Square'],
+  local: [['소호의 {day}입니다.', '이 자전거는 다른 사람 것이라고 합니다.']],
+  ticker: ['옥스퍼드 스트리트, 추후 공지까지 혼잡 지속', '리전트 스트리트 공사 콘, 11년째', '소호 스퀘어 비둘기, 여전히 그 자리'],
   courierLoop: [[47, -217], [-163, -178], [-297, -22], [-43, -73], [218, -193]],
 };
 
 const DIALS: District = {
   id: 'dials',
-  title: 'Seven Dials and Covent Garden',
-  short: 'Seven Dials',
+  title: '세븐다이얼스와 코벤트 가든',
+  short: '세븐다이얼스',
   spawns: ['Seven Dials', 'Tottenham Court Road', 'Cambridge Circus', 'Covent Garden Piazza'],
   fountain: 'Seven Dials',
   starts: {
@@ -190,10 +190,10 @@ const DIALS: District = {
     tutorial: { road: 'Neal Street', from: 'Neal Street', ahead: 55, toward: 2.43 },
   },
   local: [
-    ['A fine {day} here at Seven Dials.', 'Seven streets, six dials, one bicycle. The arithmetic is not in its favour.'],
-    ['And over to the piazza.', 'A juggler is juggling. Several people are filming the juggler. You see where this is going.'],
+    ['세븐다이얼스의 {day}입니다.', '일곱 개의 길, 여섯 개의 다이얼, 자전거 한 대. 산수는 유리하지 않습니다.'],
+    ['그럼 광장으로 넘어가겠습니다.', '저글러가 저글링 중입니다. 여러 명이 그 저글러를 찍고 있습니다. 어떻게 될지 아시겠죠.'],
   ],
-  ticker: ['Juggler in Covent Garden still juggling, sources confirm', 'Seven Dials sundial reports it is sunny somewhere', 'Neal Street to remain busy until further notice', 'Market hall “full of things nobody needs”, says market hall', 'Living statue moves; crowd demands refund'],
+  ticker: ['코벤트 가든 저글러, 여전히 저글링 중이라고 관계자 확인', '세븐다이얼스 해시계 "어딘가에는 맑음"', '닐 스트리트, 추후 공지까지 혼잡 지속', '시장 회관 "아무도 필요 없는 것들로 가득"이라고 시장 회관 밝혀', '살아있는 조각상 움직여, 관객 환불 요구'],
   courierLoop: [[580, 38], [708, 303], [425, 82], [438, -167], [577, -31]],
 };
 

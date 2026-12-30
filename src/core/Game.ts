@@ -79,7 +79,7 @@ import { FINE_NEAR } from '../slice/fineList';
 import { isShut } from '../slice/shutter';
 import { Landmarks } from '../render/Landmarks';
 import { Sky } from '../render/Sky';
-import { TIME_MODES, clockText, createClock, setTimeMode, tickClock } from '../sim/clock';
+import { TIME_LABEL, TIME_MODES, clockText, createClock, setTimeMode, tickClock } from '../sim/clock';
 import { Fleet } from '../render/Fleet';
 import { SignalView } from '../render/SignalView';
 import { FORK_Z, REAR_Z } from '../render/scooter';
@@ -985,7 +985,7 @@ export class Game {
     // GFX-CIRCUS: old picture against new, on the spot.
     if (input.wasPressed('F10')) {
       gfxState.on = !gfxState.on;
-      this.hud.flash(gfxState.on ? 'Picture: new.' : 'Picture: as before.');
+      this.hud.flash(gfxState.on ? '화면: 새것.' : '화면: 이전과 같음.');
     }
   }
 
@@ -1004,7 +1004,7 @@ export class Game {
     if (input.wasPressed('KeyN')) {
       this.settings.timeMode = TIME_MODES[(TIME_MODES.indexOf(this.settings.timeMode) + 1) % TIME_MODES.length]!;
       this.applySettings();
-      this.hud.flash(`Time of day: ${this.settings.timeMode}`);
+      this.hud.flash(`시간대: ${TIME_LABEL[this.settings.timeMode] ?? this.settings.timeMode}`);
     }
     if (input.wasPressed('F4')) this.toggleFlyCam();
     if (input.wasPressed('F6')) this.mapDebug.toggleColliders();
@@ -1022,7 +1022,7 @@ export class Game {
         // No going back to the start in a match: only to the road, if stuck.
         const me = this.match.entrants[0]!;
         if (this.match.rescue(me, this.stuckFor > VERSUS.rescue.stuck)) this.snapView = true;
-        else this.hud.flash('Stop first, away from the Patrol and the others', 'info', 1.6);
+        else this.hud.flash('먼저, 패트롤과 다른 사람들에게서 떨어진 곳에 서세요', 'info', 1.6);
       }
     }
     if (this.cameraMode === 'fly' && input.wasPressed('KeyO')) this.flyCam.overview();
@@ -1486,7 +1486,7 @@ export class Game {
     // The street they are on now, not the one the last programme ended in.
     this.streetWait = 0;
     this.broadcast.open(this.scene());
-    if (id !== 'tutorial') this.hud.opening('The State Taking of the Telephones', `${titled(missionDef(id).title)}, live from ${this.match.area?.name ?? STAGE.short}`);
+    if (id !== 'tutorial') this.hud.opening('국가적 휴대폰 징발 사건', `${missionDef(id).title}, ${this.match.area?.name ?? STAGE.short}에서 생중계`);
     this.lessons.reset();
     this.lessonClock = 0;
     this.runStats = newRunStats();
@@ -1516,10 +1516,10 @@ export class Game {
   private heardOf(e: Entrant, ev: GameEvent): void {
     if (ev.type === 'snatch' && !ev.also) this.rivalsView.of(e)?.grab(ev.x, ev.z, PED_MODEL.tierColors[ev.tier]);
     else if (ev.type === 'busted') {
-      this.hud.flash(`${e.name} is out, with ${ev.lostPhones} phone${ev.lostPhones === 1 ? '' : 's'}`, 'good', 2);
+      this.hud.flash(`${e.name} 탈락, 휴대폰 ${ev.lostPhones}대 소지`, 'good', 2);
       this.audio.play('wanted', 0.8, 0.6);
     } else if (ev.type === 'item_used' && ev.kind === 'horn') this.blast(ev, Math.max(0, 1 - Math.hypot(ev.x - this.bike.curr.x, ev.z - this.bike.curr.z) / 60));
-    else if (ev.type === 'item_used' && ev.kind === 'bird' && e.rules.items.bird?.to === 0) this.hud.flash(`${e.name} has sent a pigeon for your bag`, 'bad', 2);
+    else if (ev.type === 'item_used' && ev.kind === 'bird' && e.rules.items.bird?.to === 0) this.hud.flash(`${e.name}가 비둘기를 보내 가방을 노립니다`, 'bad', 2);
   }
 
   /** VERSUS (D-045): the air horn, seen as well as heard. */
@@ -1712,7 +1712,7 @@ export class Game {
     if (riding && this.bikeInput.throttle > 0.5 && Math.abs(this.bike.speed) < STUCK.speed) {
       this.stuckTime += frameDt;
       if (this.stuckTime > STUCK.hintAfter) {
-        this.hud.flash(this.device === 'touch' ? 'Stuck? Pull a finger back, or tap Unstick' : 'Stuck? Press R (pad: Back)', 'info', 2);
+        this.hud.flash(this.device === 'touch' ? '막혔나요? 손가락을 뒤로 당기거나 빠져나오기를 누르세요' : '막혔나요? R을 누르세요 (패드: Back)', 'info', 2);
         this.stuckTime = 0;
       }
     } else {
@@ -1809,7 +1809,7 @@ export class Game {
     if (riding && now !== this.canBuy) {
       this.canBuy = now;
       // News mid-ride; at the start of one it is only advice, and can wait.
-      if (buy && this.broadcast.phones > 0) this.hud.flash(`The ${buy.name.toLowerCase()} can now be afforded`, 'good', 2.6);
+      if (buy && this.broadcast.phones > 0) this.hud.flash(`${buy.name}, 이제 살 수 있습니다`, 'good', 2.6);
     }
   }
   private canBuy = '';
@@ -1829,24 +1829,24 @@ export class Game {
     this.edgeSaid = Math.max(0, this.edgeSaid - dt);
     if (this.edgeWarn === 0 && this.headingOut()) {
       this.edgeWarn = EDGE.every;
-      this.hud.flash('Road closed', 'info', 1.6);
+      this.hud.flash('도로 통제', 'info', 1.6);
       // A remark to go with it, unless the Patrol has something to say.
       if (this.edgeSaid === 0 && this.gameplay.wanted.stars === 0 && !this.match.on) {
         this.edgeSaid = EDGE.remark;
         const lines = closedAt(edgeSide(b, c.x, c.z), c.x);
         this.broadcast.remark('closed', this.scene());
-        this.hud.say('CITY WORKS', lines[this.edgeLine++ % lines.length]!);
+        this.hud.say('시 공사', lines[this.edgeLine++ % lines.length]!);
       }
     }
     if (this.gameplay.wayOut && !this.toldCuts && this.profile.cuts.length < CUTS.teach) {
       this.toldCuts = true;
-      this.hud.say('TIP', `Green arrow on the radar: ${titled(this.gameplay.wayOut.cut.name)}. No carriage may follow you.`);
+      this.hud.say('안내', `레이더의 초록 화살표: ${this.gameplay.wayOut.cut.name}. 어떤 차량도 따라올 수 없습니다.`);
     }
     if (this.gameplay.wanted.stars === 0) this.toldCuts = false;
     this.nudge = Math.max(0, this.nudge - dt);
     if (buy && this.nudge === 0) {
       this.nudge = VEHICLE_RULES.nudgeEvery;
-      this.hud.tip(`You can afford the ${buy.name.toLowerCase()}. Follow the gold arrow, stop in the light, hold ${this.device === 'touch' ? 'the button' : 'F'}.`);
+      this.hud.tip(`${buy.name}, 이제 살 수 있습니다. 금색 화살표를 따라가 빛 안에 서서 ${this.device === 'touch' ? '버튼' : 'F'}을 길게 누르세요.`);
     }
   }
 
@@ -1919,7 +1919,7 @@ export class Game {
           this.audio.snippet(e.tier === 'battered' ? 'stg_ring_cheap' : 'stg_ring', SNATCH_MOMENT.ring, SNATCH_MOMENT.fade, SNATCH_MOMENT.ringVolume);
           if (e.tier === 'battered' && !this.toldTiers) {
             this.toldTiers = true;
-            this.hud.tip(`Green screen: an Anadroid, £5. Blue: an Orchid, £100. Gold: an Orchid Pro, £220.${this.gameplay.items.held.length > 0 ? '' : this.device === 'touch' ? ' Tap Throw to be rid of an Anadroid.' : ' Press X to throw an Anadroid away.'}`);
+            this.hud.tip(`초록 화면: 아나드로이드, £5. 파랑: 오키드, £100. 금색: 오키드 프로, £220.${this.gameplay.items.held.length > 0 ? '' : this.device === 'touch' ? ' 아나드로이드를 버리려면 던지기를 누르세요.' : ' X를 눌러 아나드로이드를 버리세요.'}`);
           }
           this.bikeView.grab(e.x, e.z, PED_MODEL.tierColors[e.tier]);
           this.audio.play('snatch');
@@ -1930,7 +1930,7 @@ export class Game {
           this.audio.play('click', 0.6, 0.7);
           break;
         case 'ped_hit':
-          this.hud.flash('Mind the public', 'bad', 0.9);
+          this.hud.flash('사람 조심', 'bad', 0.9);
           this.audio.impact({ surface: 'ped', intensity: intensityOf(e.speed) ?? 'light', speed: e.speed }, 0.9);
           break;
         case 'impact':
@@ -1941,7 +1941,7 @@ export class Game {
           this.audio.sting(e.crashes === 5 ? 'stg_combo5' : 'stg_combo3');
           break;
         case 'crash':
-          this.hud.flash('A motor car', 'bad', 0.9);
+          this.hud.flash('자동차', 'bad', 0.9);
           this.audio.impact({ surface: vehicleSurface(e.kind), intensity: intensityOf(e.speed) ?? 'light', speed: e.speed });
           this.fling(vehicleSurface(e.kind), intensityOf(e.speed) === 'heavy');
           break;
@@ -1950,19 +1950,19 @@ export class Game {
           this.fling('police', true);
           break;
         case 'banked':
-          this.hud.flash(`${e.phones} stashed, £${e.cash}${e.bonus > 0 ? `, haul bonus ${Math.round(e.bonus * 100)}%` : ''}`, 'good', 1.6);
+          this.hud.flash(`${e.phones}대 맡김, £${e.cash}${e.bonus > 0 ? `, 대량 보너스 ${Math.round(e.bonus * 100)}%` : ''}`, 'good', 1.6);
           saveProfile(this.profile);
           this.audio.play('bank');
           this.audio.sting('stg_stash', 0.9);
           break;
         case 'bag_heavy':
-          this.hud.flash(this.match.on ? 'The bag is heavy: you are slower' : 'The bag is heavy. Cash in, or carry on', 'info', 1.8);
+          this.hud.flash(this.match.on ? '가방이 무겁습니다: 더 느려집니다' : '가방이 무겁습니다. 맡기거나 계속 가세요', 'info', 1.8);
           break;
         case 'shout': {
           const h = this.bike.motion.heading;
           const dx = e.x - this.bike.curr.x;
           const dz = e.z - this.bike.curr.z;
-          this.hud.say(SPEAKER[e.pool] ?? 'STREET', e.text);
+          this.hud.say(SPEAKER[e.pool] ?? '거리', e.text);
           this.audio.shout(voiceClip(e.pool, e.line), Math.hypot(dx, dz), (dx * Math.cos(h) + dz * Math.sin(h)) / Math.max(4, Math.hypot(dx, dz)));
           break;
         }
@@ -1970,35 +1970,35 @@ export class Game {
           this.audio.play('kettle', 1, Math.max(0.15, 1 - Math.hypot(e.x - this.bike.curr.x, e.z - this.bike.curr.z) / 70) * 0.7);
           break;
         case 'packed_up':
-          this.hud.flash('The Patrol has packed up', 'good', 1.6);
+          this.hud.flash('패트롤이 철수했습니다', 'good', 1.6);
           this.audio.sting('stg_packed', 0.9);
           break;
         case 'disguise':
-          this.hud.flash(e.how === 'hood' ? 'A different hood' : e.how === 'bike' ? 'A different bike, a different person' : e.how === 'outfit' ? 'A different coat, the same person' : 'Now delivering noodles', 'good', 1.5);
+          this.hud.flash(e.how === 'hood' ? '다른 모자' : e.how === 'bike' ? '다른 자전거, 다른 사람' : e.how === 'outfit' ? '다른 코트, 같은 사람' : '이제 국수 배달 중', 'good', 1.5);
           this.audio.play('snatch', 0.7, 0.8);
           break;
         case 'reference':
-          this.hud.flash(`Crime reference ${e.number}`, 'info', 1.5);
+          this.hud.flash(`범죄 접수 번호 ${e.number}`, 'info', 1.5);
           break;
         case 'escalated':
-          this.hud.flash('It has been escalated', 'bad', 2);
+          this.hud.flash('상향 처리되었습니다', 'bad', 2);
           this.audio.play('wanted');
           break;
         case 'reclaimed':
-          this.hud.flash(`Taken back, £${e.value}`, 'bad', 1.4);
+          this.hud.flash(`되찾아감, £${e.value}`, 'bad', 1.4);
           this.audio.play('fumble');
           break;
         case 'hero_missed':
-          this.hud.flash('They missed', 'info', 0.9);
+          this.hud.flash('빗나갔습니다', 'info', 0.9);
           break;
         case 'thrown':
           this.throwView.launch(this.bike.curr.x, this.bikeView.y, this.bike.curr.z, e.x, e.z, this.bike.groundAt(e.x, e.z, this.bikeView.y) ?? this.bikeView.y);
-          this.hud.flash('An Anadroid is released', 'good', 1);
+          this.hud.flash('아나드로이드를 놓았습니다', 'good', 1);
           this.audio.play('fumble', 1.6, 0.6);
           break;
         case 'puff':
           this.puffs.burst(this.bike.curr.x, this.bikeView.y + 1.55, this.bike.curr.z, 9);
-          this.hud.flash('Lungs: fogged', 'info', 1.1);
+          this.hud.flash('폐: 안개 상태', 'info', 1.1);
           this.audio.play('puff');
           saveProfile(this.profile);
           break;
@@ -2007,30 +2007,30 @@ export class Game {
           this.audio.play('cough', 0.9 + (this.simTicks % 5) * 0.06);
           break;
         case 'creator':
-          this.hud.say('WASH THIS', 'Ned Weller is loading the tank.');
+          this.hud.say('WASH THIS', '네드 웰러가 탱크를 채우고 있습니다.');
           break;
         case 'creator_down':
-          this.hud.flash('That will be online by six', 'bad', 1.2);
+          this.hud.flash('여섯 시까지 올라갑니다', 'bad', 1.2);
           this.audio.vary('hit_person', 1);
           break;
         case 'sprayed':
           this.creatorView.puff();
-          this.hud.flash(e.hit ? 'Marked red. Find a wash' : 'Ned missed', e.hit ? 'bad' : 'good', 1.4);
+          this.hud.flash(e.hit ? '빨갛게 표시됨. 씻을 곳을 찾으세요' : '네드가 빗나갔습니다', e.hit ? 'bad' : 'good', 1.4);
           this.audio.play('spray');
           break;
         case 'washed':
-          this.hud.flash('Clean, mostly', 'good', 1.4);
+          this.hud.flash('대체로 깨끗합니다', 'good', 1.4);
           this.audio.play('wash');
           break;
         case 'open_shop':
           this.openShop(e.venue);
           break;
         case 'too_wide':
-          this.hud.flash(e.where === 'mews' ? 'Too wide for the mews' : 'Too wide for the door', 'bad', 1.2);
+          this.hud.flash(e.where === 'mews' ? '골목에 너무 넓습니다' : '문에 너무 넓습니다', 'bad', 1.2);
           this.audio.play('fumble', 0.8, 0.6);
           break;
         case 'knocked_off':
-          this.hud.flash(e.phones > 0 ? `The rider has fallen. ${e.phones} phone${e.phones === 1 ? '' : 's'} ${this.match.on ? 'on the road' : 'lost'}` : 'The rider has fallen', 'bad', 1.8);
+          this.hud.flash(e.phones > 0 ? `라이더가 넘어졌습니다. 휴대폰 ${e.phones}대 ${this.match.on ? '도로에' : '잃음'}` : '라이더가 넘어졌습니다', 'bad', 1.8);
           if (e.cause === 'THE DOG') this.audio.play('dog');
           if (e.cause === 'A HAVE-A-GO HERO') this.audio.vary('hit_person', 1);
           this.audio.play('fumble');
@@ -2039,7 +2039,7 @@ export class Game {
           this.audio.play('click', 0.6, 0.7);
           break;
         case 'wheelie':
-          this.hud.flash(`One wheel, ${e.seconds.toFixed(1)} seconds`, 'good', 1.4);
+          this.hud.flash(`한 바퀴, ${e.seconds.toFixed(1)}초`, 'good', 1.4);
           break;
         case 'landed':
           this.hud.flash(turnWords(e.trick, e.turns), 'good', 1.6);
@@ -2048,7 +2048,7 @@ export class Game {
           this.chaseCam.jolt.hit(CHASE_CAM.jolt.kerb);
           break;
         case 'fell':
-          this.hud.flash(e.phones > 0 ? `The rider has fallen. ${e.phones} phone${e.phones === 1 ? '' : 's'} on the road` : 'The rider has fallen', 'bad', 1.8);
+          this.hud.flash(e.phones > 0 ? `라이더가 넘어졌습니다. 휴대폰 ${e.phones}대가 도로에` : '라이더가 넘어졌습니다', 'bad', 1.8);
           this.audio.play('fumble');
           this.audio.impact({ surface: 'kerb', intensity: 'heavy', speed: 9 });
           this.chaseCam.jolt.hit(CHASE_CAM.jolt.hard);
@@ -2084,27 +2084,27 @@ export class Game {
           break;
         case 'bird_home':
           this.ramSaid = performance.now();
-          this.hud.flash(e.phones > 0 ? `The pigeon is back. +${e.phones} from ${e.who}` : 'The pigeon is back, with nothing', e.phones > 0 ? 'good' : 'info', 2);
+          this.hud.flash(e.phones > 0 ? `비둘기가 돌아왔습니다. ${e.who}에게서 +${e.phones}대` : '비둘기가 돌아왔습니다. 아무것도 없이', e.phones > 0 ? 'good' : 'info', 2);
           this.audio.play(e.phones > 0 ? 'snatch' : 'click');
           break;
         case 'gathered':
           // Knocking somebody off is the news, not the phones that come with it.
-          if (performance.now() - this.ramSaid > 1500) this.hud.flash(`${e.phones === 1 ? 'One' : e.phones} ${this.match.on ? 'picked up' : 'recovered'}`, 'good', 0.9);
+          if (performance.now() - this.ramSaid > 1500) this.hud.flash(`${e.phones}대 ${this.match.on ? '획득' : '회수'}`, 'good', 0.9);
           this.audio.play('snatch', 0.9, 0.8);
           break;
         case 'loose_gone':
-          this.hud.flash(`${e.phones} phone${e.phones === 1 ? ' has' : 's have'} found a new owner`, 'info', 1.4);
+          this.hud.flash(`휴대폰 ${e.phones}대가 새 주인을 찾았습니다`, 'info', 1.4);
           break;
         case 'item_found':
           this.hud.flash(foundText(e.kind, this.device), 'good', 1.8);
           this.audio.play('bank', 1.3, 0.6);
           break;
         case 'items_full':
-          this.hud.flash('Two is the limit', 'info', 1);
+          this.hud.flash('두 개가 한계입니다', 'info', 1);
           this.audio.play('click', 0.6, 0.7);
           break;
         case 'item_idle':
-          this.hud.flash(ITEM_IDLE[e.kind] ?? 'Not here', 'info', 1.2);
+          this.hud.flash(ITEM_IDLE[e.kind] ?? '여기서는 안 됩니다', 'info', 1.2);
           this.audio.play('click', 0.6, 0.7);
           break;
         case 'item_used':
@@ -2130,27 +2130,27 @@ export class Game {
           if (e.kind === 'car' || e.kind === 'moped') this.audio.play('can', 0.9);
           break;
         case 'mission_won':
-          this.hud.flash(this.gameplay.mission.tutorial ? 'Tutorial complete' : this.match.on ? 'Time. You win' : 'Mission complete', 'good', MISSION.resultDelay);
+          this.hud.flash(this.gameplay.mission.tutorial ? '튜토리얼 완료' : this.match.on ? '시간 종료. 승리' : '임무 완료', 'good', MISSION.resultDelay);
           this.audio.play('win');
           this.resultTimer = MISSION.resultDelay;
           break;
         case 'mission_failed':
           // A bust already has its own screen; anything else (the clock) gets a banner first.
           if (e.reason !== 'BUSTED' || this.watched) {
-            this.hud.flash(this.match.on ? `Time. ${this.match.result!.order[0]!.name} wins` : sentence(e.reason), 'bad', MISSION.resultDelay);
+            this.hud.flash(this.match.on ? `시간 종료. ${this.match.result!.order[0]!.name} 승리` : sentence(e.reason), 'bad', MISSION.resultDelay);
             this.audio.play('busted');
             this.resultTimer = MISSION.resultDelay;
           }
           break;
         case 'wanted_changed':
           if (e.stars > e.previous) {
-            this.hud.flash(`Patrol interest: ${INTEREST[e.stars]!.toLowerCase()}`, 'bad', 1.4);
+            this.hud.flash(`패트롤 관심도: ${INTEREST[e.stars]}`, 'bad', 1.4);
             this.audio.play('wanted');
             this.audio.sting(`stg_star${Math.min(5, e.stars)}`);
           }
           break;
         case 'escaped':
-          this.hud.flash('They have lost the rider', 'good', 1.6);
+          this.hud.flash('라이더를 놓쳤습니다', 'good', 1.6);
           this.audio.play('escaped');
           break;
         case 'radio':
@@ -2158,11 +2158,11 @@ export class Game {
           this.audio.speak(voiceClip(e.pool, e.line), SPEAKER[e.pool] === undefined, this.speakerDistance(e.who));
           break;
         case 'pickup':
-          this.hud.flash('Boost topped up', 'good', 0.9);
+          this.hud.flash('부스트 충전 완료', 'good', 0.9);
           this.audio.play('can');
           break;
         case 'pavement_ride':
-          this.hud.flash('That is the pavement', 'bad', 0.9);
+          this.hud.flash('보도입니다', 'bad', 0.9);
           this.audio.play('shout', 1.2, 0.5);
           break;
         case 'passage':
@@ -2174,16 +2174,16 @@ export class Game {
           this.snapView = true;
           break;
         case 'cut_found':
-          this.hud.flash(`${titled(e.name)}, £${e.cash}`, 'good', 1.8);
-          this.hud.say('CITY WORKS', `${e.kind === 'mews' ? 'Right of sulking' : 'Right of way'} granted: ${e.found} of ${e.total}. ${e.found === 1 ? 'No patrol vehicle may follow. It is in the charter. Boost topped up.' : 'Boost topped up.'}`);
+          this.hud.flash(`${e.name}, £${e.cash}`, 'good', 1.8);
+          this.hud.say('시 공사', `${e.kind === 'mews' ? '삐침에 대한 권리' : '통행권'} 인정: ${e.found}/${e.total}. ${e.found === 1 ? '패트롤 차량은 따라올 수 없습니다. 정관에 있습니다. 부스트 충전 완료.' : '부스트 충전 완료.'}`);
           this.audio.play('can', 1.2);
           saveProfile(this.profile);
           break;
         case 'heli_inbound':
-          this.hud.flash('A helicopter', 'bad', 1.4);
+          this.hud.flash('헬기', 'bad', 1.4);
           break;
         case 'officer_hit':
-          this.hud.flash('An officer is sitting down', 'bad', 1.2);
+          this.hud.flash('경찰관이 앉아 있습니다', 'bad', 1.2);
           this.audio.vary('hit_person', 1);
           break;
         case 'hurt':
@@ -2195,15 +2195,15 @@ export class Game {
           this.saveBest();
           if (this.bustedEl) this.bustedEl.hidden = false;
           if (this.bustedDetail) this.bustedDetail.textContent = `${caughtHow(e)}. ${bustedDetail(e, this.profile.cash)}`;
-          if (this.bustedHead) this.bustedHead.textContent = e.how === 'hospital' ? 'The rider is seen to' : 'It is given back';
+          if (this.bustedHead) this.bustedHead.textContent = e.how === 'hospital' ? '라이더를 살핍니다' : '돌려드립니다';
           if (e.how === 'hospital') saveProfile(this.profile);
           if (this.match.on) {
-            if (this.bustedHead) this.bustedHead.textContent = 'You are out';
-            if (this.bustedDetail) this.bustedDetail.textContent = `${caughtHow(e)}. Your ${e.lostPhones} phone${e.lostPhones === 1 ? '' : 's'} still count, but there is no money.`;
+            if (this.bustedHead) this.bustedHead.textContent = '탈락입니다';
+            if (this.bustedDetail) this.bustedDetail.textContent = `${caughtHow(e)}. 휴대폰 ${e.lostPhones}대는 인정되지만 돈은 없습니다.`;
           }
           break;
         case 'ate':
-          this.hud.flash(`${titled(e.where)}, plus ${e.healed}`, 'good', 1.6);
+          this.hud.flash(`${e.where}, 컨디션 +${e.healed}`, 'good', 1.6);
           saveProfile(this.profile);
           break;
         default:

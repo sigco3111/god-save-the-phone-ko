@@ -59,19 +59,19 @@ const wayOut = `<path d="M11 0L-7 -10L-3 0L-7 10Z" fill="${MINIMAP.wayOut}" stro
 const mark = (body: string): string => svg('-15 -15 30 30', body);
 
 const SIGNS: readonly HowSign[] = [
-  { svg: mark(you), label: 'You' },
-  { svg: mark(patrol), label: 'The Patrol' },
-  { svg: mark(dot(HABITS[1]!.color)), label: 'A rival', note: 'In Versus' },
-  { svg: mark(diamond(MINIMAP.dropOff)), label: 'Bank phones' },
-  { svg: mark(dot(MINIMAP.item)), label: 'An item' },
-  { svg: mark(wheel), label: 'Rides for sale' },
-  { svg: mark(diamond(SHOP.candy!)), label: 'Buys phones', note: 'Pays more' },
-  { svg: mark(diamond(SHOP.vape!)), label: 'Vapes' },
-  { svg: mark(dot(SHOP.cafe!)), label: 'Food', note: 'Mends you' },
-  { svg: mark(stairs), label: 'Deep Line', note: 'Across town' },
-  { svg: mark(wayOut), label: 'A way out' },
-  { svg: mark(seen), label: 'Where they look' },
-  { svg: mark(fading), label: 'They forget', note: 'As it fills' },
+  { svg: mark(you), label: '나' },
+  { svg: mark(patrol), label: '패트롤' },
+  { svg: mark(dot(HABITS[1]!.color)), label: '상대 라이더', note: '대전에서' },
+  { svg: mark(diamond(MINIMAP.dropOff)), label: '휴대폰 맡기기' },
+  { svg: mark(dot(MINIMAP.item)), label: '아이템' },
+  { svg: mark(wheel), label: '탈것 판매' },
+  { svg: mark(diamond(SHOP.candy!)), label: '휴대폰 매입', note: '값을 더 쳐줍니다' },
+  { svg: mark(diamond(SHOP.vape!)), label: '베이프' },
+  { svg: mark(dot(SHOP.cafe!)), label: '음식', note: '컨디션 회복' },
+  { svg: mark(stairs), label: '딥 라인', note: '시내 반대편으로' },
+  { svg: mark(wayOut), label: '출구' },
+  { svg: mark(seen), label: '패트롤의 시야' },
+  { svg: mark(fading), label: '잊어갑니다', note: '링이 차오르면' },
 ];
 
 const at = (x: number, y: number, body: string, turn = 0): string => `<g transform="translate(${x} ${y})${turn ? ` rotate(${turn})` : ''}">${body}</g>`;
@@ -104,20 +104,20 @@ interface Key {
 
 /** Where they are on the board; the rest of it is drawn blank. */
 export const KEYS: readonly Key[] = [
-  { cap: 'Esc', does: 'Pause', x: 0, y: 0 },
-  { cap: 'Q', does: 'Handbrake', x: 1.5, y: 1 },
-  { cap: 'W', does: 'Go', x: 2.5, y: 1, main: true },
-  { cap: 'E', does: 'Take', x: 3.5, y: 1, main: true },
-  { cap: 'R', does: 'Unstick', x: 4.5, y: 1 },
-  { cap: 'A', does: 'Left', x: 1.75, y: 2, main: true },
-  { cap: 'S', does: 'Brake', x: 2.75, y: 2, main: true },
-  { cap: 'D', does: 'Right', x: 3.75, y: 2, main: true },
-  { cap: 'F', does: 'Use: hold', x: 4.75, y: 2, main: true },
-  { cap: 'Shift', does: 'Boost: hold', x: 0, y: 3, w: 2.25, main: true },
-  { cap: 'X', does: 'Item', x: 3.25, y: 3 },
-  { cap: 'C', does: 'Look back', x: 4.25, y: 3 },
-  { cap: 'V', does: 'Vape', x: 5.25, y: 3 },
-  { cap: 'Space', does: 'Tap: hop.  Hold: one wheel', x: 2.75, y: 4, w: 5, main: true },
+  { cap: 'Esc', does: '일시정지', x: 0, y: 0 },
+  { cap: 'Q', does: '핸드브레이크', x: 1.5, y: 1 },
+  { cap: 'W', does: '전진', x: 2.5, y: 1, main: true },
+  { cap: 'E', does: '가져오기', x: 3.5, y: 1, main: true },
+  { cap: 'R', does: '빠져나오기', x: 4.5, y: 1 },
+  { cap: 'A', does: '좌회전', x: 1.75, y: 2, main: true },
+  { cap: 'S', does: '브레이크', x: 2.75, y: 2, main: true },
+  { cap: 'D', does: '우회전', x: 3.75, y: 2, main: true },
+  { cap: 'F', does: '사용: 길게', x: 4.75, y: 2, main: true },
+  { cap: 'Shift', does: '부스트: 길게', x: 0, y: 3, w: 2.25, main: true },
+  { cap: 'X', does: '아이템', x: 3.25, y: 3 },
+  { cap: 'C', does: '뒤돌아보기', x: 4.25, y: 3 },
+  { cap: 'V', does: '베이프', x: 5.25, y: 3 },
+  { cap: 'Space', does: '톡: 홉 / 길게: 한 바퀴', x: 2.75, y: 4, w: 5, main: true },
 ];
 const BLANK: readonly [x: number, y: number, w?: number][] = [
   [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [0, 1, 1.5], [5.5, 1], [6.5, 1], [7.5, 1], [8.5, 1, 0.5],
@@ -137,18 +137,18 @@ function keyboard(): string {
 
 /** Buttons on a standard pad: where each is, and where its words stand (`line`: how far down that side, 0 for over it). */
 export const BUTTONS: readonly { cap: string; does: string; x: number; y: number; side: -1 | 1; line: number }[] = [
-  { cap: 'LT', does: 'Brake', x: 196, y: 38, side: -1, line: 30 },
-  { cap: 'LB', does: 'Use: hold', x: 196, y: 66, side: -1, line: 74 },
-  { cap: 'Stick', does: 'Steer', x: 196, y: 128, side: -1, line: 118 },
-  { cap: 'D-pad up', does: 'Vape', x: 236, y: 168, side: -1, line: 162 },
-  { cap: 'D-pad down', does: 'Item', x: 236, y: 196, side: -1, line: 206 },
-  { cap: 'Back', does: 'Unstick', x: 252, y: 112, side: -1, line: 0 },
-  { cap: 'RT', does: 'Go', x: 344, y: 38, side: 1, line: 30 },
-  { cap: 'RB', does: 'Take', x: 344, y: 66, side: 1, line: 74 },
-  { cap: 'B', does: 'Tap: hop. Hold: one wheel', x: 368, y: 128, side: 1, line: 118 },
-  { cap: 'X', does: 'Boost: hold', x: 324, y: 128, side: 1, line: 162 },
-  { cap: 'A', does: 'Handbrake', x: 346, y: 150, side: 1, line: 206 },
-  { cap: 'Start', does: 'Pause', x: 288, y: 112, side: 1, line: 0 },
+  { cap: 'LT', does: '브레이크', x: 196, y: 38, side: -1, line: 30 },
+  { cap: 'LB', does: '사용: 길게', x: 196, y: 66, side: -1, line: 74 },
+  { cap: 'Stick', does: '조향', x: 196, y: 128, side: -1, line: 118 },
+  { cap: '십자 위', does: '베이프', x: 236, y: 168, side: -1, line: 162 },
+  { cap: '십자 아래', does: '아이템', x: 236, y: 196, side: -1, line: 206 },
+  { cap: 'Back', does: '빠져나오기', x: 252, y: 112, side: -1, line: 0 },
+  { cap: 'RT', does: '전진', x: 344, y: 38, side: 1, line: 30 },
+  { cap: 'RB', does: '가져오기', x: 344, y: 66, side: 1, line: 74 },
+  { cap: 'B', does: '톡: 홉 / 길게: 한 바퀴', x: 368, y: 128, side: 1, line: 118 },
+  { cap: 'X', does: '부스트: 길게', x: 324, y: 128, side: 1, line: 162 },
+  { cap: 'A', does: '핸드브레이크', x: 346, y: 150, side: 1, line: 206 },
+  { cap: 'Start', does: '일시정지', x: 288, y: 112, side: 1, line: 0 },
 ];
 
 function gamepad(): string {
@@ -167,10 +167,10 @@ function gamepad(): string {
 
 /** MOBILE: the buttons on the screen, where they are. `tests/touch.test.ts` holds them to the page. */
 export const HANDS: readonly { cap: string; does: string; x: number; y: number; r: number; fill?: string }[] = [
-  { cap: 'Take', does: 'A phone', x: 57, y: 406, r: 36, fill: '#fff' },
-  { cap: 'Stunt', does: 'Tap: hop. Hold: one wheel', x: 130, y: 414, r: 27 },
-  { cap: 'Boost', does: 'Hold', x: 49, y: 332, r: 27 },
-  { cap: 'Item', does: 'Tap the picture', x: 242, y: 408, r: 32 },
+  { cap: '가져오기', does: '휴대폰', x: 57, y: 406, r: 36, fill: '#fff' },
+  { cap: '묘기', does: '톡: 홉 / 길게: 한 바퀴', x: 130, y: 414, r: 27 },
+  { cap: '부스트', does: '길게', x: 49, y: 332, r: 27 },
+  { cap: '아이템', does: '그림을 누름', x: 242, y: 408, r: 32 },
 ];
 
 function handset(): string {
@@ -179,34 +179,34 @@ function handset(): string {
   return svg('0 0 520 470', `
     <rect x="4" y="4" width="292" height="462" rx="26" fill="#26345f" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><rect x="14" y="14" width="272" height="442" rx="17" fill="${EDGE}"/>
     <path d="M14 270L120 120H180L286 270V200L186 104H114L14 200Z" fill="rgba(255,255,255,0.05)"/>
-    <circle cx="262" cy="38" r="13" fill="#fff"/><path d="M258 32V44M266 32V44" stroke="${EDGE}" stroke-width="3"/>${line('M275 38H318')}${words(324, 36, 'Pause', '')}
+    <circle cx="262" cy="38" r="13" fill="#fff"/><path d="M258 32V44M266 32V44" stroke="${EDGE}" stroke-width="3"/>${line('M275 38H318')}${words(324, 36, '일시정지', '')}
     <circle cx="150" cy="170" r="20" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="2"/>
     <path d="M112 158L100 170L112 182M188 158L200 170L188 182M138 208L150 220L162 208" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <g fill="#fff" text-anchor="middle"><text x="150" y="112" font-size="17" font-weight="600">Slide a finger anywhere</text><text x="150" y="132" font-size="13.5" fill="#c3cbe2">Left, right: steer. Back: brake</text></g>
+    <g fill="#fff" text-anchor="middle"><text x="150" y="112" font-size="17" font-weight="600">아무 데나 손가락을 밀어</text><text x="150" y="132" font-size="13.5" fill="#c3cbe2">좌우: 조향, 뒤로: 브레이크</text></g>
     ${HANDS.map((h) => `<circle cx="${h.x}" cy="${h.y}" r="${h.r}" fill="${h.fill ?? '#c9d2ea'}"/><text x="${h.x}" y="${h.y + 5}" font-size="${h.r > 30 ? 19 : 14}" font-weight="600" text-anchor="middle" fill="${EDGE}">${h.cap}</text>`).join('')}
-    ${line('M76 326H318')}${words(324, 322, 'Boost', 'Hold')}${line('M84 379V268H318')}${words(324, 264, 'Take', 'A phone')}
-    ${line('M274 390H318')}${words(324, 386, 'Item', 'Tap the picture')}${line('M130 441V449H318')}${words(324, 444, 'Stunt', 'Tap: hop. Hold: one wheel')}
-    ${words(324, 120, 'No throttle', 'It goes by itself')}${words(324, 190, 'Other way round', 'Settings')}`);
+    ${line('M76 326H318')}${words(324, 322, '부스트', '길게')}${line('M84 379V268H318')}${words(324, 264, '가져오기', '휴대폰')}
+    ${line('M274 390H318')}${words(324, 386, '아이템', '그림을 누름')}${line('M130 441V449H318')}${words(324, 444, '묘기', '톡: 홉 / 길게: 한 바퀴')}
+    ${words(324, 120, '스로틀 없음', '알아서 갑니다')}${words(324, 190, '좌우 바꾸기', '설정')}`);
 }
 
 const phone = (c: string): string => svg('0 0 26 40', `<rect x="2" y="1" width="22" height="38" rx="4" fill="#10131c" stroke="#fff" stroke-width="1.4"/><rect x="5" y="5" width="16" height="28" fill="${c}"/><circle cx="13" cy="36" r="1.4" fill="#fff"/>`);
-const TIERS = (['standard', 'flagship', 'battered'] as const).map((t): HowSign => ({ svg: phone(css(PED_MODEL.tierColors[t])), label: `£${CARRY.tiers[t].value}`, note: { standard: 'Orchid', flagship: 'Orchid Pro', battered: 'Anadroid. Better thrown' }[t] }));
+const TIERS = (['standard', 'flagship', 'battered'] as const).map((t): HowSign => ({ svg: phone(css(PED_MODEL.tierColors[t])), label: `£${CARRY.tiers[t].value}`, note: { standard: '오키드', flagship: '오키드 프로', battered: '아나드로이드. 던지면 더 씁니다' }[t] }));
 
 const ITEMS: Partial<Record<ItemKind, string>> = {
-  banana: 'Trips whoever is behind',
-  hands: 'Takes every phone nearby',
-  queue: 'Everybody queues',
-  stand: 'Everybody stops',
-  feed: 'Hides you',
+  banana: '뒤따르는 사람을 넘어뜨립니다',
+  hands: '근처 휴대폰을 모두 가져옵니다',
+  queue: '모두 줄을 섭니다',
+  stand: '모두 멈춥니다',
+  feed: '당신을 숨겨줍니다',
 };
 /** D-045: a match has its own. */
 const MATCH_ITEMS: Partial<Record<ItemKind, string>> = {
-  banana: 'Trips whoever is behind',
-  ball: 'Knocks off whoever is ahead',
-  horn: 'Knocks off everybody near',
-  vest: 'Nobody can knock you off',
-  bird: 'Takes 2 from the leader',
-  hands: 'Takes phones, bags too',
+  banana: '뒤따르는 사람을 넘어뜨립니다',
+  ball: '앞사람을 떨어뜨립니다',
+  horn: '근처 모두를 떨어뜨립니다',
+  vest: '아무도 당신을 떨어뜨릴 수 없습니다',
+  bird: '선두에게서 2대를 가져옵니다',
+  hands: '휴대폰을, 가방까지 가져옵니다',
 };
 
 export function howToPages(device: Device, items: Partial<Record<ItemKind, string>>): HowPage[] {
@@ -216,37 +216,37 @@ export function howToPages(device: Device, items: Partial<Record<ItemKind, strin
   const small = (list: typeof ITEMS): HowCard[] => (Object.keys(list) as ItemKind[]).map((k) => ({ picture: items[k] ?? '', head: ITEM_WORDS[k].name, text: list[k]! }));
   return [
     {
-      name: 'The job',
+      name: '할 일',
       numbered: true,
       cards: [
-        { photo: 'snatch', head: 'Take a phone', text: 'Ride close, then press', keys: key('E', 'RB', 'Take') },
-        { photo: 'bank', head: 'Bank it', text: 'Stop in a cyan ring', keys: key('F', 'LB', 'Button'), press: 'hold' },
-        { photo: 'spend', head: 'Buy a ride', text: 'Yellow ring. Faster', keys: key('F', 'LB', 'Button'), press: 'hold' },
-        { photo: 'hide', head: 'Lose the Patrol', text: 'Stay out of sight. Alleys help' },
+        { photo: 'snatch', head: '휴대폰 가져오기', text: '바짝 붙어서 누르세요', keys: key('E', 'RB', '가져오기') },
+        { photo: 'bank', head: '맡기기', text: '청록 링 안에 서세요', keys: key('F', 'LB', '버튼'), press: 'hold' },
+        { photo: 'spend', head: '탈것 사기', text: '노란 링. 더 빨라집니다', keys: key('F', 'LB', '버튼'), press: 'hold' },
+        { photo: 'hide', head: '패트롤 따돌리기', text: '시야에서 벗어나세요. 골목이 유리합니다' },
       ],
       signs: TIERS,
     },
-    { name: 'Controls', drawing: hand ? handset() : pad ? gamepad() : keyboard(), wide: true },
+    { name: '조작', drawing: hand ? handset() : pad ? gamepad() : keyboard(), wide: true },
     {
-      name: 'Stunts and items',
+      name: '묘기와 아이템',
       cards: [
-        { photo: 'hop', head: 'Hop', text: '', keys: key('Space', 'B', 'Stunt'), press: 'tap' },
-        { photo: 'flip', head: 'Turn over', text: 'After a hop', keys: hand ? ['Slide'] : pad ? ['Stick', 'LT'] : ['S', 'A', 'D'] },
-        { photo: 'wheelie', head: 'One wheel', text: 'Not too far back', keys: key('Space', 'B', 'Stunt'), press: 'hold' },
+        { photo: 'hop', head: '홉', text: '', keys: key('Space', 'B', '묘기'), press: 'tap' },
+        { photo: 'flip', head: '한 바퀴 돌기', text: '홉 다음에', keys: hand ? ['밀기'] : pad ? ['Stick', 'LT'] : ['S', 'A', 'D'] },
+        { photo: 'wheelie', head: '한 바퀴 주행', text: '너무 뒤로 젖히지 말고', keys: key('Space', 'B', '묘기'), press: 'hold' },
       ],
-      caption: { text: 'Items: ride over one to pick it up, then', key: hand ? 'Tap it' : pad ? 'D-pad down' : 'X' },
+      caption: { text: '아이템: 위로 지나가서 줍고, 그다음', key: hand ? '눌러서' : pad ? '십자 아래' : 'X' },
       small: small(ITEMS),
     },
     {
-      name: 'Versus',
+      name: '대전',
       cards: [
-        { photo: 'side', head: 'From the side', text: 'They fall. You ride on' },
-        { photo: 'head', head: 'Head-on', text: 'Both fall' },
-        { photo: 'ram', head: 'On one wheel', text: 'They fall. You take 1' },
-        { photo: 'leap', head: 'Turning over', text: 'They fall. You take 3' },
+        { photo: 'side', head: '옆에서', text: '상대가 넘어집니다. 당신은 계속 달립니다' },
+        { photo: 'head', head: '정면 충돌', text: '둘 다 넘어집니다' },
+        { photo: 'ram', head: '한 바퀴로', text: '상대가 넘어집니다. 1대를 가져옵니다' },
+        { photo: 'leap', head: '한 바퀴 돌며', text: '상대가 넘어집니다. 3대를 가져옵니다' },
       ],
       small: small(MATCH_ITEMS),
     },
-    { name: 'Radar', drawing: RADAR, signs: SIGNS },
+    { name: '레이더', drawing: RADAR, signs: SIGNS },
   ];
 }

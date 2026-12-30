@@ -61,7 +61,11 @@ export function onScreen(r: Running): OnScreen {
 }
 
 /** The word, the bar and whether the screen edges dim. */
+/** The condition words, as the HUD shows them. */
+const CONDITION_KO: Record<string, string> = { Fine: '양호', Bruised: '멍든', Battered: '만신창이', Critical: '위독' };
+
 export function conditionLook(value: number): { word: string; pct: number; low: boolean; critical: boolean } {
   const pct = Math.round(Math.max(0, Math.min(HEALTH.max, value)));
-  return { word: conditionWord(value), pct, low: value < HUD.conditionLow, critical: value < HEALTH.low.below };
+  const word = conditionWord(value);
+  return { word: CONDITION_KO[word] ?? word, pct, low: value < HUD.conditionLow, critical: value < HEALTH.low.below };
 }

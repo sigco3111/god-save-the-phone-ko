@@ -18,9 +18,9 @@ export interface MissionDef {
 }
 
 export const MISSIONS: readonly MissionDef[] = [
-  { id: 'tutorial', title: 'TUTORIAL', brief: 'Ten things to do, one at a time, each shown first. No clock.', spawn: 0, timeLimit: 0, golden: true, hour: TUTORIAL.hour },
-  { id: 'free', title: 'FREE ROAM', brief: 'No clock. Snatch, stash, spend. Banked cash, your ride and your upgrades are kept.', spawn: 0, timeLimit: 0, golden: true, hour: MISSION.freeHour },
-  { id: 'versus', title: 'VERSUS', brief: `One to three rivals, ${Math.floor(VERSUS.time / 60)} minutes ${VERSUS.time % 60}, a few streets. Most phones wins. Knock the others off.`, spawn: 0, timeLimit: VERSUS.time, golden: false, hour: VERSUS.hour },
+  { id: 'tutorial', title: '튜토리얼', brief: '열 가지를 하나씩, 먼저 보여준 뒤 직접 해봅니다. 시간 제한 없음.', spawn: 0, timeLimit: 0, golden: true, hour: TUTORIAL.hour },
+  { id: 'free', title: '자유 주행', brief: '시간 제한 없음. 훔치고, 맡기고, 씁니다. 맡긴 돈과 탈것, 업그레이드는 유지됩니다.', spawn: 0, timeLimit: 0, golden: true, hour: MISSION.freeHour },
+  { id: 'versus', title: '대전', brief: `상대 1~3명, ${Math.floor(VERSUS.time / 60)}분 ${VERSUS.time % 60}초, 몇 개의 거리에서. 휴대폰을 가장 많이 모은 사람이 이깁니다. 상대를 떨어뜨리세요.`, spawn: 0, timeLimit: VERSUS.time, golden: false, hour: VERSUS.hour },
 ];
 
 /** The running order proper, Free Roam first: everything but the tutorial. */
@@ -96,10 +96,10 @@ export function tickMission(run: MissionRun, dt: number, ctx: MissionContext): v
     }
     case 'free':
       run.showDropOff = ctx.phonesHeld > 0;
-      run.objective = ctx.phonesHeld > 0 ? 'Stash the phones before somebody takes them off you' : 'Snatch phones. Do not get busted.';
+      run.objective = ctx.phonesHeld > 0 ? '누가 가져가기 전에 휴대폰을 맡기세요' : '휴대폰을 훔치세요. 붙잡히지 마세요.';
       return; // never ends, and a bust is only a setback
     case 'versus':
-      run.objective = run.time < VERSUS.brief ? 'Most phones in the bag wins' : '';
+      run.objective = run.time < VERSUS.brief ? '가방에 휴대폰이 가장 많은 사람이 승리' : '';
       return; // the match itself says when it is over, and for whom (`versus.ts`)
   }
 }

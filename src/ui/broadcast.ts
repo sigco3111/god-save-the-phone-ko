@@ -7,7 +7,7 @@ import type { GameEvent } from '../sim/events';
  * Civic One, an invented public broadcaster, covers the whole thing live and takes it entirely seriously.
  * Text only. Nothing here names, quotes or imitates a real channel; nobody on screen is given a gender, a face or a faith.
  */
-export const CHANNEL = { name: 'CIVIC ONE', tag: 'Licence pending' } as const;
+export const CHANNEL = { name: '시빅 원', tag: '방송 허가 심사 중' } as const;
 
 export interface Headline {
   head: string;
@@ -29,155 +29,153 @@ export interface Scene {
   ride?: string | undefined;
 }
 
-export const INTEREST = ['None', 'Mild', 'Some', 'Considerable', 'Grave', 'Constitutional'] as const;
+export const INTEREST = ['없음', '약간', '다소', '상당', '중대', '헌법적'] as const;
 
-const WORDS = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'] as const;
+/** Korean counts in plain numbers: the ordinal is the number and 번째. */
 export function ordinal(n: number): string {
-  if (n > 0 && n < WORDS.length) return WORDS[n]!;
-  const t = n % 100;
-  return `${n}${t > 10 && t < 14 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th')}`;
+  return `${n}번째`;
 }
 export function daypart(hours: number): string {
-  return hours < 5 ? 'night' : hours < 12 ? 'morning' : hours < 18 ? 'afternoon' : hours < 22 ? 'evening' : 'night';
+  return hours < 5 ? '밤' : hours < 12 ? '아침' : hours < 18 ? '한낮' : hours < 22 ? '저녁' : '밤';
 }
 
 type Line = readonly [head: string, sub: string];
 /** `{street}`, `{nth}`, `{day}`, `{n}`, `{cash}`, `{name}` and `{ride}` are filled in. */
 export const COMMENTARY = {
   open: [
-    ['Good {day}, and welcome to {street}.', 'Nothing has been taken yet. One senses that it will be.'],
-    ['We join the rider on {street}.', 'The crowd is looking down. It has been looking down since 2011.'],
+    ['{day}입니다. {street}에서 생방송으로 모시겠습니다.', '아직 아무것도 빼앗기지 않았습니다. 곧 그럴 것 같은 기분이 듭니다.'],
+    ['{street}의 라이더와 연결되었습니다.', '군중은 고개를 숙이고 있습니다. 2011년부터 계속 숙이고 있었습니다.'],
     ...STAGE.local,
   ],
   snatch: [
-    ['And there it is. The {nth} phone of the {day}.', 'One can only imagine what they were in the middle of typing.'],
-    ['Beautifully done.', 'The hand goes out. The hand comes back. It is as old as the telephone itself.'],
-    ['The {nth}. On {street}, of all places.', 'The owner is still holding the position. They may be there some time.'],
-    ['A moment of great dignity.', 'For the {ride}.'],
-    ['And so it passes from one hand to another.', 'Much as it did at the shop, though more quickly.'],
-    ['Number {n}.', 'It was at four per cent. It is at peace now.'],
-    ['The {nth} phone leaves us.', 'Its last known location is sharing its last known location.'],
-    ['We pause.', 'The rider does not.'],
+    ['나왔습니다. {day}의 {nth} 휴대폰입니다.', '그 사람이 무슨 글자를 치고 있었는지는 상상에 맡기겠습니다.'],
+    ['훌륭합니다.', '손이 나가고, 손이 돌아옵니다. 전화기 자체만큼이나 오래된 광경입니다.'],
+    ['{nth}입니다. 하필 {street}에서.', '주인은 아직 그 자세 그대로입니다. 한참 그럴 것 같습니다.'],
+    ['참으로 품위 있는 순간입니다.', '{ride}의 솜씨입니다.'],
+    ['이렇게 한 손에서 다른 손으로 넘어갑니다.', '가게에서 그랬던 것과 같습니다. 다만 훨씬 빠르게요.'],
+    ['{n}번째입니다.', '배터리는 4퍼센트였습니다. 이제 편안히 잠들었습니다.'],
+    ['{nth} 휴대폰이 우리를 떠납니다.', '마지막 위치가 마지막 위치를 공유하고 있습니다.'],
+    ['잠시 멈추겠습니다.', '라이더는 멈추지 않습니다.'],
   ],
   double: [
-    ['Both of them. Good heavens.', 'We have not seen that since the spring.'],
-    ['Two at once.', 'They were, I am told, texting each other.'],
-    ['The left hand, and then the right.', 'It is rather like bell-ringing.'],
+    ['둘 다입니다. 세상에.', '봄 이후로 이런 것은 처음 봅니다.'],
+    ['한 번에 둘입니다.', '듣기로는 서로에게 문자를 보내던 중이었습니다.'],
+    ['왼손, 그리고 오른손.', '종을 울리는 것과 비슷합니다.'],
   ],
   brik: [
-    ['Ah. It is an Anadroid.', 'The messages are green. Nobody is coming for it.'],
-    ['An Anadroid, I am afraid.', 'Five pounds, and the owner’s thanks.'],
-    ['It is green.', 'The group chat will be relieved. They were never able to see the pictures.'],
+    ['아. 아나드로이드입니다.', '메시지가 초록색입니다. 아무도 찾으러 오지 않습니다.'],
+    ['아나드로이드입니다, 유감이지만.', '5파운드, 그리고 주인의 감사 인사까지.'],
+    ['초록색입니다.', '단체 채팅방은 안도하겠습니다. 사진은 본 적이 없으니까요.'],
   ],
   crash: [
-    ['And that is a motor car.', 'It was there the whole time.'],
-    ['The car, I believe, won that.', 'The {ride} is being very brave.'],
+    ['그건 자동차였습니다.', '처음부터 거기 있었습니다.'],
+    ['차가 이긴 것 같습니다.', '{ride}는 아주 용감하게 버티고 있습니다.'],
   ],
   stash: [
-    ['{n} laid aside. {cash} in the account.', 'A small, private ceremony, behind some bins.'],
-    ['The collection is received.', '{cash}. One hears nothing but the zip.'],
+    ['{n}대를 맡겼습니다. 계좌에 {cash}.', '쓰레기통 뒤에서 열린 작고 사적인 의식입니다.'],
+    ['수거가 접수되었습니다.', '{cash}. 지퍼 소리밖에 들리지 않습니다.'],
   ],
   wanted: [
-    ['The Patrol has been informed.', 'A pen is being looked for.'],
-    ['Interest is now {name}.', 'Hats are being put on.'],
-    ['Interest: {name}.', 'Somebody has closed the biscuits.'],
-    ['Interest: {name}.', 'This is the furthest we have ever seen them walk.'],
-    ['Interest is {name}.', 'Tea is cancelled. I shall say that again for viewers just joining us.'],
+    ['패트롤에 통보되었습니다.', '볼펜을 찾고 있습니다.'],
+    ['관심도는 이제 {name}입니다.', '모자를 쓰고 있습니다.'],
+    ['관심도: {name}.', '누군가 비스킷 통을 닫았습니다.'],
+    ['관심도: {name}.', '이렇게 멀리까지 걸어 다니는 것은 처음 봅니다.'],
+    ['관심도는 {name}입니다.', '차는 취소되었습니다. 방금 보기 시작한 시청자를 위해 다시 말씀드립니다.'],
   ],
   escaped: [
-    ['And they have lost sight of the rider.', 'Polite applause from a hen party.'],
-    ['Gone.', 'The Patrol will remember this {day} as a Tuesday.'],
+    ['라이더를 놓쳤습니다.', '한 신부 들러리 일행이 정중하게 박수했습니다.'],
+    ['사라졌습니다.', '패트롤은 오늘을 화요일로 기억할 겁니다.'],
   ],
-  packed: [['The Patrol is withdrawing.', 'They have done what they could, and it is nearly three.']],
+  packed: [['패트롤이 철수합니다.', '할 수 있는 만큼 했습니다. 거의 세 시입니다.']],
   hurt: [
-    ['The rider is, I am told, a little less rider.', 'A word has been had with the pavement.'],
-    ['That will be noted on the form.', 'There is a box for it, and the box is small.'],
-    ['A moment of reflection, on {street}.', 'The bruise has been given a reference number.'],
-    ['The rider is still upright, in the legal sense.', 'The rest is being discussed.'],
+    ['라이더는 조금 덜 라이더가 되었다고 합니다.', '보도와 이야기를 나눴습니다.'],
+    ['그건 서류에 기록됩니다.', '그 칸이 있고, 그 칸은 작습니다.'],
+    ['{street}에서 잠시 반성합니다.', '멍에 관리 번호가 부여되었습니다.'],
+    ['라이더는 법적인 의미에서 아직 서 있습니다.', '나머지는 논의 중입니다.'],
   ],
   ate: [
-    ['The rider is eating.', 'The nation watches a chip be dealt with. It is handled professionally.'],
-    ['A meal has been taken.', 'It was paid for. This is being treated as the surprise it is.'],
-    ['Lunch, on {street}.', 'The rider asked for salt and was given the correct amount.'],
+    ['라이더가 식사 중입니다.', '전국이 감자튀김 하나가 처리되는 것을 지켜봅니다. 아주 전문적으로 처리됩니다.'],
+    ['식사가 이루어졌습니다.', '돈을 냈습니다. 놀라운 일로 받아들이는 중입니다.'],
+    ['{street}에서의 점심.', '소금을 요청했고, 정확한 양을 받았습니다.'],
   ],
   hospital: [
-    ['The rider has been taken to hospital.', 'The phones have been taken into care.'],
-    ['The rider is at hospital.', 'A clipboard has been found, and a pen, and a very long form.'],
-    ['The rider is being seen to.', 'The phones have been seen to as well, by a committee.'],
+    ['라이더가 병원으로 이송되었습니다.', '휴대폰은 보호 조치되었습니다.'],
+    ['라이더는 병원에 있습니다.', '클립보드와 볼펜, 그리고 아주 긴 서류를 찾았습니다.'],
+    ['라이더를 살피고 있습니다.', '휴대폰도 위원회에서 살피고 있습니다.'],
   ],
   knockdown: [
-    ['A member of the public has sat down, quite suddenly.', 'The pavement was consulted and had no objection.'],
-    ['Contact, and then a short lie-down.', 'They will be fine. They would like it noted that they will be fine.'],
-    ['One person is now lower than they were.', 'The form for this has been found, and is being filled in by a committee.'],
+    ['시민 한 분이 아주 갑자기 앉았습니다.', '보도에 물었고, 이의가 없었습니다.'],
+    ['접촉, 그리고 짧은 눕기.', '괜찮을 겁니다. 괜찮을 거라는 점을 기록해달라고 하십니다.'],
+    ['한 사람이 아까보다 낮아졌습니다.', '관련 서류를 찾았고, 위원회가 작성 중입니다.'],
   ],
   wheelie: [
-    ['The front wheel is not, at present, in use.', 'It has been thanked for its service.'],
-    ['One wheel. On {street}.', 'The other has been given the {day} off.'],
-    ['We appear to be economising on wheels.', 'The {ride} has a second. It is being kept for best.'],
+    ['앞바퀴는 현재 사용되지 않고 있습니다.', '그동안의 노고에 감사를 표했습니다.'],
+    ['바퀴 하나. {street}에서.', '나머지 하나는 {day} 휴무입니다.'],
+    ['바퀴를 아껴 쓰는 모양입니다.', '{ride}에는 두 번째 바퀴가 있습니다. 아껴 두는 중입니다.'],
   ],
   turned: [
-    ['The {ride} has been upside down.', 'It is now the right way up. We move on.'],
-    ['All the way over, and back to where it began.', 'As with so much of public life.'],
-    ['I have the rule book here.', 'It does not say that one cannot.'],
-    ['A somersault, or something in that family.', 'Nobody asked. It was given freely.'],
+    ['{ride}가 거꾸로 갔습니다.', '이제 제자리입니다. 넘어가겠습니다.'],
+    ['완전히 한 바퀴, 그리고 원래 자리로.', '공적인 삶의 많은 부분이 그렇습니다.'],
+    ['규정집이 여기 있습니다.', '안 된다고 적혀 있지는 않습니다.'],
+    ['공중제비, 혹은 그 계열의 무언가입니다.', '누가 요청하지 않았습니다. 그냥 해줬습니다.'],
   ],
   fell: [
-    ['Ah.', 'The rider and the {ride} have gone their separate ways.'],
-    ['That was going so well.', 'It was going, at any rate.'],
-    ['The ground was exactly where it had been left.', 'One cannot fault the ground.'],
+    ['아.', '라이더와 {ride}가 각자의 길을 갔습니다.'],
+    ['아주 잘 되던 참이었는데요.', '어쨌든 가고는 있었습니다.'],
+    ['땅은 놓아둔 자리에 그대로 있었습니다.', '땅을 탓할 수는 없습니다.'],
   ],
   slipped: [
-    ['A banana skin. In this day and age.', 'I had been told they were being phased out.'],
-    ['The Patrol has met with some fruit.', 'The fruit is unavailable for comment.'],
-    ['Down, and with great dignity.', 'It is the hat that suffers.'],
+    ['바나나 껍질입니다. 이런 시대에.', '이제 없어지는 중이라고 들었습니다.'],
+    ['패트롤이 과일을 만났습니다.', '과일은 답변을 거절했습니다.'],
+    ['넘어졌습니다. 아주 품위 있게.', '피해자는 모자입니다.'],
   ],
   hands: [
-    ['There appear to be more arms than there were.', 'All of them in livery. One is grateful for that.'],
-    ['Many hands make light work.', 'The pockets of {street} are certainly lighter.'],
+    ['팔이 늘어난 것 같습니다.', '전부 같은 유니폼입니다. 다행입니다.'],
+    ['손이 많으면 일이 가볍습니다.', '{street}의 주머니는 확실히 가벼워졌습니다.'],
   ],
   queue: [
-    ['A queue has formed on {street}.', 'Nobody in it knows what it is for. Nobody will ask.'],
-    ['There is a sign, and so there is a queue.', 'It is all that holds us together.'],
+    ['{street}에 줄이 생겼습니다.', '줄에 선 사람 중 아무도 목적을 모릅니다. 아무도 묻지 않을 겁니다.'],
+    ['표지판이 있고, 그래서 줄이 있습니다.', '우리를 붙들어 주는 것은 그것뿐입니다.'],
   ],
   stand: [
-    ['Please be upstanding.', 'The rider has not been. We shall say nothing.'],
-    ['The street stands as one.', 'The {ride}, I am afraid, is still going.'],
+    ['모두 일어서 주시기 바랍니다.', '라이더는 일어서지 않았습니다. 넘어가겠습니다.'],
+    ['거리가 하나가 되어 일어섰습니다.', '{ride}는 안타깝게도 계속 달리고 있습니다.'],
   ],
   feed: [
-    ['The pigeons have been given lunch.', 'They have brought everybody they know.'],
-    ['We have lost our pictures behind a pigeon.', 'Several pigeons. We shall describe it to you.'],
+    ['비둘기에게 점심이 주어졌습니다.', '아는 비둘기를 모두 데려왔습니다.'],
+    ['비둘기 뒤로 화면을 잃었습니다.', '비둘기 여러 마리입니다. 말로 설명해 드리겠습니다.'],
   ],
-  thrown: [['The rider is down.', 'So, sadly, is the collection.']],
-  cut: [['Through {name}, by ancient right.', 'The motor car may not follow. It is looking at the sign.']],
-  heli: [['A helicopter joins us overhead.', 'Somebody found the keys.']],
-  golden: [['The form has been read.', 'In full. By a person. I am as surprised as you are.']],
-  reference: [['A crime reference has been issued.', 'It is {name}. It will not be asked for again.']],
-  reclaimed: [['They have taken it back.', 'One has to admire it. One does not have to say so.']],
-  ned: [['Wash This has arrived, with a tank.', 'The contents are red. We do not know why. It is not our place.']],
-  marked: [['The rider is now red.', 'A wash would be the traditional remedy.']],
-  closed: [['The road ends here.', 'The works have been here longer than the road.']],
-  bought: [['A new vehicle, and paid for.', 'The word “paid” is being checked.']],
+  thrown: [['라이더가 쓰러졌습니다.', '안타깝게도 수집품도 함께.']],
+  cut: [['{name}을 통해, 오래된 권리에 따라.', '자동차는 따라올 수 없습니다. 표지판을 보고 있습니다.']],
+  heli: [['헬기가 머리 위에서 합류합니다.', '누군가 열쇠를 찾았습니다.']],
+  golden: [['서류가 검토되었습니다.', '전문이, 사람 손으로. 저도 놀랍습니다.']],
+  reference: [['범죄 접수 번호가 발급되었습니다.', '{name}입니다. 다시 물어보지는 않을 겁니다.']],
+  reclaimed: [['되찾아 갔습니다.', '감탄하지 않을 수 없습니다. 굳이 말할 필요는 없지만.']],
+  ned: [['세차장 WASH THIS가 탱크를 싣고 왔습니다.', '내용물은 빨간색입니다. 이유는 모릅니다. 우리가 알 바 아닙니다.']],
+  marked: [['라이더가 빨개졌습니다.', '전통적인 처방은 세차입니다.']],
+  closed: [['길이 여기서 끝납니다.', '공사는 길보다 오래 있었습니다.']],
+  bought: [['새 탈것입니다. 값을 치렀습니다.', '"치렀다"는 말을 확인 중입니다.']],
   idle: [
-    ['All quiet on {street}.', 'Somebody is photographing a coffee.'],
-    ['We have pictures, I think, of a pigeon.', 'It has nothing worth taking.'],
-    ['The choir is in good voice today.', 'They would like it back.'],
-    ['{street}. Laid out in an age before the kerb.', 'Please mind the kerb.'],
-    ['For viewers listening on the wireless: nothing is happening.', 'It is happening very nicely.'],
-    ['The telephone was invented so that people might be somewhere else.', 'The rider merely helps the telephone along.'],
+    ['{street}은 조용합니다.', '누군가 커피를 찍고 있습니다.'],
+    ['지금 화면은 비둘기인 것 같습니다.', '빼앗을 만한 것은 없습니다.'],
+    ['오늘 합창단의 목소리가 좋습니다.', '돌려받고 싶어 합니다.'],
+    ['{street}. 연석이 생기기 전 시대에 그려진 거리입니다.', '연석에 주의하십시오.'],
+    ['라디오로 듣는 시청자께: 아무 일도 일어나지 않고 있습니다.', '아주 훌륭하게 일어나고 있습니다.'],
+    ['전화기는 사람이 다른 곳에 있기 위해 발명되었습니다.', '라이더는 전화기가 그 길을 가도록 도울 뿐입니다.'],
   ],
 } as const satisfies Record<string, readonly Line[]>;
 export type Moment = keyof typeof COMMENTARY;
 
 /** What runs along the bottom when there is no news, which is mostly. */
 export const STANDING = [
-  'Patrol “aware of reports”, reports “aware of Patrol”',
-  'Nation asked to check its pockets in alphabetical order',
-  'Choir denies getting carried away',
-  'Minister for Pockets: “We all have pockets”',
-  'Weather: some',
-  'Person who said five minutes found to have meant forty',
-  'Form about forms delayed by form',
-  'Owners urged to say goodbye to phones each morning, just in case',
+  '패트롤 "보고 인지", 보고 측은 "패트롤 인지"라고 밝혀',
+  '전 국민, 주머니를 알파벳순으로 확인 요청',
+  '합창단, 흥분했다는 의혹 부인',
+  '주머니부 장관 "우리 모두 주머니가 있다"',
+  '날씨: 있음',
+  '5분이라던 사람, 40분을 의미했던 것으로 확인',
+  '서류에 관한 서류, 서류 때문에 지연',
+  '휴대폰 주인들에게 매일 아침 인사 권고, 만일을 위해',
   ...STAGE.ticker,
 ];
 
@@ -317,7 +315,7 @@ export class Broadcast {
       case 'snatch':
         this.taken++;
         if (e.also) break;
-        if (this.taken % 5 === 1) this.report(`${this.taken === 1 ? 'Phone taken' : `${this.taken} phones now taken`} on ${s.street}`);
+        if (this.taken % 5 === 1) this.report(`${this.taken === 1 ? '휴대폰 1대 빼앗김' : `휴대폰 ${this.taken}대 빼앗김`}, ${s.street}`);
         this.remark(e.double ? 'double' : e.tier === 'battered' ? 'brik' : 'snatch', s);
         break;
       case 'ped_hit':
@@ -330,64 +328,64 @@ export class Broadcast {
         this.remark('ate', s);
         break;
       case 'banked':
-        this.report(`£${e.cash} received by a bin near ${s.street}`);
+        this.report(`${s.street} 근처 쓰레기통에서 £${e.cash} 접수`);
         this.remark('stash', s, { n: e.phones, cash: e.cash });
         break;
       case 'wanted_changed':
         if (e.stars > e.previous) {
           const name = INTEREST[e.stars]!.toLowerCase();
-          this.report(`Patrol interest now ${name}`);
+          this.report(`패트롤 관심도 ${name}`);
           this.remark('wanted', { ...s, stars: e.stars }, { name });
         }
         break;
       case 'escaped':
-        this.report('Rider “no longer here”, says Patrol, pointing');
+        this.report('패트롤 "라이더 더 이상 없음"이라며 손가락질');
         this.remark('escaped', s);
         break;
       case 'packed_up':
-        this.report('Kettle on across central London');
+        this.report('런던 중심부 전역에 주전자 올라');
         this.remark('packed', s);
         break;
       case 'knocked_off':
-        this.report(`Rider falls off on ${s.street}; street unharmed`);
+        this.report(`${s.street}에서 라이더 낙차, 거리는 무사`);
         this.remark('thrown', s);
         break;
       case 'wheelie':
         if (e.seconds >= STUNTS.remark) this.remark('wheelie', s);
         break;
       case 'landed':
-        if (e.trick !== 'spin') this.report(`Somersault on ${s.street}; permission not sought`);
+        if (e.trick !== 'spin') this.report(`${s.street}에서 공중제비, 허가 없이`);
         this.remark('turned', s);
         break;
       case 'fell':
-        if (e.phones > 0) this.report(`Handsets available on ${s.street}, briefly`);
+        if (e.phones > 0) this.report(`${s.street}에 휴대폰 잠시 나와`);
         this.remark('fell', s);
         break;
       case 'item_used':
         // (A match's own things are between the riders.)
         if (e.kind === 'banana' || e.kind === 'ball' || e.kind === 'horn' || e.kind === 'vest' || e.kind === 'bird') break;
-        if (e.kind === 'hands') this.report(`Owners on ${s.street} describe “a number of arms”`);
-        if (e.kind === 'queue') this.report(`Queue on ${s.street}; purpose to be announced`);
-        if (e.kind === 'stand') this.report(`${s.street} stands; most of it`);
-        if (e.kind === 'feed') this.report(`Pigeons gather on ${s.street}; minutes to be taken`);
+        if (e.kind === 'hands') this.report(`${s.street} 주인들 "팔이 여러 개였다"`);
+        if (e.kind === 'queue') this.report(`${s.street}에 줄, 목적 추후 발표`);
+        if (e.kind === 'stand') this.report(`${s.street} 일어섬, 대부분`);
+        if (e.kind === 'feed') this.report(`${s.street}에 비둘기 모여, 회의록 작성 예정`);
         this.remark(e.kind, s);
         break;
       case 'slipped':
-        this.report('Patrol reviews its position on bananas');
+        this.report('패트롤, 바나나에 대한 입장 재검토');
         this.remark('slipped', s);
         break;
       case 'buyer_changed':
-        if (s.buyer) this.report(`Handsets fetch more at ${titled(s.buyer)} today; the other counters have been told`);
+        if (s.buyer) this.report(`오늘은 ${s.buyer}에서 휴대폰 값을 더 쳐줍니다. 다른 매입처에도 통보됨`);
         break;
       case 'cut_found':
         this.remark('cut', s, { name: titled(e.name) });
         break;
       case 'heli_inbound':
-        this.report('Helicopter found; keys found first');
+        this.report('헬기 발견, 열쇠를 먼저 발견');
         this.remark('heli', s);
         break;
       case 'escalated':
-        this.report('Form read');
+        this.report('서류 검토됨');
         this.remark('golden', s);
         break;
       case 'reference':
@@ -407,7 +405,7 @@ export class Broadcast {
         if (e.value > 0) this.remark('hurt', s);
         break;
       case 'busted':
-        this.report(e.how === 'hospital' ? 'Rider taken to hospital; phones taken into care' : `Rider held; ${e.lostPhones} phone${e.lostPhones === 1 ? '' : 's'} going home`);
+        this.report(e.how === 'hospital' ? '라이더 병원 이송, 휴대폰 보호 조치' : `라이더 검거, 휴대폰 ${e.lostPhones}대 주인에게`);
         this.clear();
         if (e.how === 'hospital') this.remark('hospital', s);
         break;
@@ -419,9 +417,9 @@ export class Broadcast {
 
 /** Whose subtitle it is. Colours by speaker are how public television has always done it. */
 export function speakerClass(who: string): 'patrol' | 'street' | 'works' | 'advice' | 'online' {
-  if (who === 'CITY PATROL' || who === 'PATROL HELPLINE') return 'patrol';
-  if (who === 'CITY WORKS') return 'works';
-  if (who === 'TIP') return 'advice';
+  if (who === '시티 패트롤' || who === '패트롤 신고센터') return 'patrol';
+  if (who === '시 공사') return 'works';
+  if (who === '안내') return 'advice';
   if (who === 'WASH THIS') return 'online';
   return 'street';
 }

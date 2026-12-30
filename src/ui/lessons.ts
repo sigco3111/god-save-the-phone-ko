@@ -31,23 +31,23 @@ export interface Lesson {
 }
 
 const TEXT: Record<LessonId, string> = {
-  snatch: 'The diamonds are people on their phones. Ride up beside one and press E (pad RB) as you pass.',
-  double: 'Two diamonds side by side: press E twice, quickly, and take both.',
-  bank: 'Phones in the bag are not money yet. Follow the £ on the radar to a stash and hold F (pad LB) to bank them.',
-  escape: 'You are wanted. Get out of sight and stay out of it: the stars go once the Patrol has lost you. Alleys and the Deep Line help.',
-  stunt: 'Tap Space (pad B) to hop. Hold it to put the front wheel in the air, and mind how far. Phones are worth more on one wheel.',
-  throw: 'Press X (pad D-pad down) to throw an Anadroid. Officers stop to pick it up.',
-  item: 'Things lie in the road, gold on the radar. Ride over one, then press X (pad D-pad down) to use it. Once each, two at most.',
+  snatch: '다이아몬드는 휴대폰을 보고 있는 사람입니다. 옆으로 붙어 지나가며 E(패드 RB)를 누르세요.',
+  double: '다이아몬드 두 개가 나란히 있으면 E를 빠르게 두 번 눌러 둘 다 가져오세요.',
+  bank: '가방 속 휴대폰은 아직 돈이 아닙니다. 레이더의 £를 따라 맡기기 지점으로 가서 F(패드 LB)를 길게 누르세요.',
+  escape: '수배 중입니다. 시야에서 벗어나 계속 숨어 있으세요. 패트롤이 놓치면 별이 사라집니다. 골목과 딥 라인이 도움이 됩니다.',
+  stunt: 'Space(패드 B)를 톡 누르면 홉, 길게 누르면 앞바퀴를 듭니다. 각도에 주의하세요. 한 바퀴로 달리면 휴대폰 값이 더 나갑니다.',
+  throw: 'X(패드 십자 아래)를 누르면 아나드로이드를 던집니다. 경찰관이 주우러 멈춥니다.',
+  item: '길에 물건이 떨어져 있고, 레이더에 금색으로 보입니다. 그 위로 지나간 뒤 X(패드 십자 아래)로 사용하세요. 하나에 한 번, 최대 두 개입니다.',
 };
 
 /** MOBILE: the same, where the button is on the screen and has its name on it. */
 const BY_HAND: Partial<Record<LessonId, string>> = {
-  snatch: 'The diamonds are people on their phones. Ride up beside one and tap Take as you pass.',
-  double: 'Two diamonds side by side: tap Take twice, quickly, and take both.',
-  bank: 'Phones in the bag are not money yet. Follow the £ on the radar to a stash, pull a finger back to stop, and hold the button.',
-  stunt: 'Tap Stunt to hop. Hold it to put the front wheel in the air, and mind how far. Phones are worth more on one wheel.',
-  throw: 'Tap Throw to throw an Anadroid. Officers stop to pick it up.',
-  item: 'Things lie in the road, gold on the radar. Ride over one, then tap its picture to use it. Once each, two at most.',
+  snatch: '다이아몬드는 휴대폰을 보고 있는 사람입니다. 옆으로 붙어 지나가며 가져오기를 누르세요.',
+  double: '다이아몬드 두 개가 나란히 있으면 가져오기를 빠르게 두 번 눌러 둘 다 가져오세요.',
+  bank: '가방 속 휴대폰은 아직 돈이 아닙니다. 레이더의 £를 따라 맡기기 지점으로 가서, 손가락을 뒤로 당겨 서고 버튼을 길게 누르세요.',
+  stunt: '묘기를 톡 누르면 홉, 길게 누르면 앞바퀴를 듭니다. 각도에 주의하세요. 한 바퀴로 달리면 휴대폰 값이 더 나갑니다.',
+  throw: '던지기를 누르면 아나드로이드를 던집니다. 경찰관이 주우러 멈춥니다.',
+  item: '길에 물건이 떨어져 있고, 레이더에 금색으로 보입니다. 그 위로 지나간 뒤 그림을 눌러 사용하세요. 하나에 한 번, 최대 두 개입니다.',
 };
 
 export class Lessons {

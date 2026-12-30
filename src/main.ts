@@ -39,7 +39,7 @@ function keepPicture(game: Played): void {
 
 async function boot(): Promise<void> {
   const wait = document.querySelector('#loading small');
-  if (wait) wait.textContent = `${STAGE.short} will be with you presently. Here is some silence.`;
+  if (wait) wait.textContent = `${STAGE.short}가 곧 도착합니다. 잠시 정적을 들려드립니다.`;
   const loading = mustGet('loading');
   // LOAD: the title first, over a picture of the street; the street itself is built behind it.
   const foyer = new Foyer(() => (loading.hidden = false));
@@ -79,8 +79,8 @@ boot().catch((err: unknown) => {
     // MOBILE: Safari, loaded again while it was still loading, gives that tab no picture any more (iOS 26.4, simulator). Another tab is fine.
     const canvas = (document.getElementById('game') as HTMLCanvasElement | null)?.getContext('webgl2');
     const why = err instanceof Error ? err.message : String(err);
-    el.textContent = TOUCH && (!canvas || canvas.isContextLost()) ? 'The game could not start in this tab.\n\nClose the tab, then open the game again.'
-      : err instanceof NotDownloaded ? `The game did not finish downloading.\n\nCheck the connection, then load the page again.\n\n(${why})`
-      : `God Save the Phone failed to start.\n\n${why}`;
+    el.textContent = TOUCH && (!canvas || canvas.isContextLost()) ? '이 탭에서는 게임을 시작할 수 없습니다.\n\n탭을 닫은 뒤 게임을 다시 열어 주세요.'
+      : err instanceof NotDownloaded ? `게임 다운로드가 끝나지 않았습니다.\n\n연결을 확인한 뒤 페이지를 다시 불러와 주세요.\n\n(${why})`
+      : `God Save the Phone을 시작하지 못했습니다.\n\n${why}`;
   }
 });

@@ -1,6 +1,8 @@
 import { DAYNIGHT } from '../config';
 
 export const TIME_MODES = ['cycle', 'day', 'dusk', 'night'] as const;
+/** What each is called on screen. */
+export const TIME_LABEL: Record<string, string> = { cycle: '순환', day: '낮', dusk: '해질녘', night: '밤' };
 export type TimeMode = (typeof TIME_MODES)[number];
 
 /** The game's time of day, in hours (0..24). Pure: stepped by the sim, read by the sky and the HUD. */

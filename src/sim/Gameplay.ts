@@ -373,7 +373,7 @@ export class Gameplay {
   /** Somebody says something, if it is not too soon. */
   say(pool: BarkPool, urgent = false): void {
     const text = this.barks.pick(pool, urgent);
-    if (text) this.emit({ type: 'radio', who: SPEAKER[pool] ?? 'CITY PATROL', text, pool, line: (BARKS[pool] as readonly string[]).indexOf(text) });
+    if (text) this.emit({ type: 'radio', who: SPEAKER[pool] ?? '시티 패트롤', text, pool, line: (BARKS[pool] as readonly string[]).indexOf(text) });
   }
 
   emit(e: GameEvent): void {
@@ -933,9 +933,9 @@ export class Gameplay {
     if (this.mark <= 0) return null;
     const M = CREATORS.mark;
     const v = this.washes.find((q) => Math.hypot(q.x - probe.x, q.z - probe.z) < VEHICLE_RULES.shopRadius);
-    if (v) return { id: `wash:${v.id}`, label: `WASH OFF THE RED: ${v.name}`, hold: M.washHold, run: () => this.wash(v.name) };
+    if (v) return { id: `wash:${v.id}`, label: `빨간 염색 씻기: ${v.name}`, hold: M.washHold, run: () => this.wash(v.name) };
     const f = this.fountain;
-    if (f && Math.hypot(f.x - probe.x, f.z - probe.z) < M.fountainRadius) return { id: 'wash:fountain', label: 'SCRUB IN THE GARDEN FOUNTAIN', hold: M.fountainHold, run: () => this.wash('FOUNTAIN') };
+    if (f && Math.hypot(f.x - probe.x, f.z - probe.z) < M.fountainRadius) return { id: 'wash:fountain', label: '정원 분수에서 씻기', hold: M.fountainHold, run: () => this.wash('FOUNTAIN') };
     return null;
   }
 
@@ -1223,8 +1223,8 @@ export class Gameplay {
     const i = this.tube.findIndex((d) => Math.hypot(d.x - probe.x, d.z - probe.z) < TUBE.radius);
     const d = this.tube[i];
     if (!d) return null;
-    const blocked = !this.vehicle.tight ? 'TOO WIDE FOR THE STAIRS' : this.tubeWait > 0 ? 'MIND THE NEXT TRAIN' : undefined;
-    return { id: d.id, label: `DOWN TO ${d.name}`, ...(blocked ? { blocked } : {}), hold: TUBE.hold, run: () => this.goUnderground(d) };
+    const blocked = !this.vehicle.tight ? '계단에 너무 넓습니다' : this.tubeWait > 0 ? '다음 열차를 기다리세요' : undefined;
+    return { id: d.id, label: `${d.name}행, 지하로`, ...(blocked ? { blocked } : {}), hold: TUBE.hold, run: () => this.goUnderground(d) };
   }
 
   private goUnderground(d: TubeDoor): void {
@@ -1274,8 +1274,8 @@ export class Gameplay {
     const v = this.shops.find((q) => Math.hypot(q.x - probe.x, q.z - probe.z) < (q.kind === 'bikes' ? VEHICLE_RULES.rideShopRadius : VEHICLE_RULES.shopRadius));
     if (!v) return null;
     const next = v.kind === 'bikes' ? this.nextRide() : null;
-    const label = v.kind !== 'bikes' ? v.name : next?.afford ? `BUY THE ${next.name}: £${next.price}` : 'LOOK AT THE RIDES';
-    return { id: `shop:${v.id}`, label, ...(this.wanted.seen ? { blocked: 'NOT WITH THAT LOT OUTSIDE' } : {}), hold: VEHICLE_RULES.shopHold, run: () => this.emit({ type: 'open_shop', venue: v.id }) };
+    const label = v.kind !== 'bikes' ? v.name : next?.afford ? `${next.name} 구입: £${next.price}` : '탈것 살펴보기';
+    return { id: `shop:${v.id}`, label, ...(this.wanted.seen ? { blocked: '저 무리 너머로는 안 됩니다' } : {}), hold: VEHICLE_RULES.shopHold, run: () => this.emit({ type: 'open_shop', venue: v.id }) };
   }
 
   private foodOffer(probe: PlayerProbe): Offer | null {
@@ -1283,10 +1283,10 @@ export class Gameplay {
     if (!v) return null;
     const kind = v.kind as FoodKind;
     const meal = FOOD[kind];
-    const blocked = this.wanted.stars > FOOD.maxStars ? 'THE KITCHEN WILL NOT SERVE YOU IN THAT STATE'
-      : this.condition.value >= HEALTH.max ? 'YOU ARE NOT HUNGRY'
-      : this.profile.cash < meal.price ? 'NOT ENOUGH IN THE BANK' : undefined;
-    return { id: `food:${v.id}`, kind, label: `EAT AT ${v.name}: £${meal.price}`, ...(blocked ? { blocked } : {}), hold: meal.hold, run: () => {
+    const blocked = this.wanted.stars > FOOD.maxStars ? '그런 상태로는 주방에서 받지 않습니다'
+      : this.condition.value >= HEALTH.max ? '배가 부릅니다'
+      : this.profile.cash < meal.price ? '은행 잔고가 부족합니다' : undefined;
+    return { id: `food:${v.id}`, kind, label: `${v.name}에서 식사: £${meal.price}`, ...(blocked ? { blocked } : {}), hold: meal.hold, run: () => {
       const before = this.condition.value;
       if (eat(this.profile, this.condition, kind) === 'ok') this.emit({ type: 'ate', kind, healed: this.condition.value - before, where: v.name });
     } };
@@ -1307,25 +1307,25 @@ export class Gameplay {
     const s = this.stashes[i]!;
     const shut = !isOpen(this.flow, i, this.stashClock);
     const near = shut ? nearestOpen(this.flow, this.stashes, probe.x, probe.z, this.stashClock) : -1;
-    const blocked = this.heli.sees ? 'NOT IN THE SPOTLIGHT' : this.wanted.seen ? 'NOT WHILE THEY ARE WATCHING' : shut ? this.closedText(near, probe) : undefined;
-    const watched = this.wanted.stars > 0 && isSwept(this.flow, i, this.stashClock) ? ' (WATCHED)' : '';
-    return { id: `stash:${s.x},${s.z}`, label: `STASH ${n} PHONE${n === 1 ? '' : 'S'}${haulBonus(n) > 0 ? ` (+${Math.round(haulBonus(n) * 100)}%)` : ''}: ${s.name}${watched}`, ...(blocked ? { blocked } : {}), hold: STASH.hold[s.kind], run: () => this.useStash(i) };
+    const blocked = this.heli.sees ? '조명 아래에서는 안 됩니다' : this.wanted.seen ? '보고 있는 동안에는 안 됩니다' : shut ? this.closedText(near, probe) : undefined;
+    const watched = this.wanted.stars > 0 && isSwept(this.flow, i, this.stashClock) ? ' (감시 중)' : '';
+    return { id: `stash:${s.x},${s.z}`, label: `휴대폰 ${n}대 맡기기${haulBonus(n) > 0 ? ` (+${Math.round(haulBonus(n) * 100)}%)` : ''}: ${s.name}${watched}`, ...(blocked ? { blocked } : {}), hold: STASH.hold[s.kind], run: () => this.useStash(i) };
   }
 
   /** The courier alongside, with a bag to hand over. */
   private courierOffer(probe: PlayerProbe): Offer | null {
     const n = this.score.phonesHeld;
     if (n === 0 || !this.courier.near(probe.x, probe.z) || Math.abs(this.bike.speed) > COURIER.speed + COURIER.speedMargin) return null;
-    const blocked = this.heli.sees ? 'NOT IN THE SPOTLIGHT' : this.wanted.seen ? 'NOT WHILE THEY ARE WATCHING' : undefined;
+    const blocked = this.heli.sees ? '조명 아래에서는 안 됩니다' : this.wanted.seen ? '보고 있는 동안에는 안 됩니다' : undefined;
     const i = this.courierAt;
-    return { id: 'stash:courier', label: `STASH ${n} PHONE${n === 1 ? '' : 'S'}${haulBonus(n) > 0 ? ` (+${Math.round(haulBonus(n) * 100)}%)` : ''}: ${COURIER.name}`, ...(blocked ? { blocked } : {}), hold: COURIER.hold, run: () => this.useStash(i) };
+    return { id: 'stash:courier', label: `휴대폰 ${n}대 맡기기${haulBonus(n) > 0 ? ` (+${Math.round(haulBonus(n) * 100)}%)` : ''}: ${COURIER.name}`, ...(blocked ? { blocked } : {}), hold: COURIER.hold, run: () => this.useStash(i) };
   }
 
   /** Why a shut stash will not take the bag, and where the next one is. */
   private closedText(near: number, probe: PlayerProbe): string {
-    if (near < 0) return 'EVERY STASH IS CLOSED FOR STOCKTAKE';
+    if (near < 0) return '모든 맡기기 지점이 재고 조사 중입니다';
     const o = this.stashes[near]!;
-    return `CLOSED FOR STOCKTAKE. NEAREST OPEN: ${o.name}, ${compass(o.x - probe.x, o.z - probe.z)}`;
+    return `재고 조사 중. 가장 가까운 지점: ${o.name}, ${compass(o.x - probe.x, o.z - probe.z)}`;
   }
 
   /** Boost pickups, and what riding on the pavement costs. */

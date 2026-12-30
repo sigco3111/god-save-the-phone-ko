@@ -507,7 +507,7 @@ export class Minimap {
     ctx.arc(x, y, 14, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = MINIMAP.bezelOuter;
-    ctx.font = 'bold 21px "Gill Sans", "Gill Sans MT", Arial, sans-serif';
+    ctx.font = 'bold 21px "Gill Sans", "Gill Sans MT", Arial, Pretendard, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(text, x, y + 1);

@@ -509,27 +509,27 @@ export type VehicleId = 'bicycle' | 'scooter' | 'ebike' | 'motorbike';
 /** Rides, cheapest first. `tuning` overrides BIKE. */
 export const VEHICLES = {
   bicycle: {
-    name: 'BICYCLE', price: 0, blurb: 'Quiet, tight, slow. Somebody else\'s lock.', interest: 'LOW', threat: 0.85, engine: 0, pavement: 0.6, tight: true,
+    name: '자전거', price: 0, blurb: '조용하고, 좁은 곳에 강하고, 느립니다. 남의 자물쇠입니다.', interest: '낮음', threat: 0.85, engine: 0, pavement: 0.6, tight: true,
     tuning: { maxSpeed: 12, accel: 10, boostMaxSpeed: 15.2, boostAccel: 15, boostTank: 1.7, turnRateLow: 2.9, turnRateHigh: 1.75, gripLimit: 21, brakeDecel: 17, kerbSpeedKeep: 0.985 },
   },
   scooter: {
-    name: 'E-SCOOTER', price: 600, blurb: 'Nimble, twitchy, a bit shameful. Hates kerbs.', interest: 'LOW-MID', threat: 0.92, engine: 0.3, pavement: 1.5, tight: true,
+    name: '전동 킥보드', price: 600, blurb: '날렵하고, 예민하고, 조금 창피합니다. 연석을 싫어합니다.', interest: '중하', threat: 0.92, engine: 0.3, pavement: 1.5, tight: true,
     tuning: { maxSpeed: 14, accel: 12.5, accelFloor: 0.26, boostMaxSpeed: 17, boostAccel: 17, boostTank: 1.8, turnRateLow: 3.2, turnRateHigh: 1.8, gripLimit: 17, brakeDecel: 18, kerbSpeedKeep: 0.94 },
   },
   ebike: {
-    name: 'E-BIKE', price: 1800, blurb: 'Stable, quick enough. The car is the problem now.', interest: 'MID', threat: 1, engine: 1, pavement: 1, tight: true,
+    name: '전기 자전거', price: 1800, blurb: '안정적이고 충분히 빠릅니다. 이제 문제는 자동차입니다.', interest: '중간', threat: 1, engine: 1, pavement: 1, tight: true,
     // Holds the road on full lock up to top speed (Leo, 26 December); boosting too, once it has the better tyres.
     tuning: { maxSpeed: 16.4, accel: 13.5, boostMaxSpeed: 19.8, boostAccel: 22, gripLimit: 22 },
   },
   motorbike: {
-    name: 'MOTORBIKE', price: 5200, blurb: 'Fast on the main roads. Too wide for mews and arcades, and everyone notices.', interest: 'HIGH', threat: 1.45, engine: 1.3, pavement: 3, tight: false,
+    name: '오토바이', price: 5200, blurb: '큰길에서는 빠릅니다. 골목과 아케이드에는 너무 넓고, 모두가 쳐다봅니다.', interest: '높음', threat: 1.45, engine: 1.3, pavement: 3, tight: false,
     tuning: { maxSpeed: 23, accel: 22, accelFloor: 0.3, boostMaxSpeed: 28, boostAccel: 32, boostTank: 2.8, turnRateLow: 2.1, turnRateHigh: 0.95, gripLimit: 22, brakeDecel: 26, kerbSpeedKeep: 0.94 },
   },
 } as const;
 
 export const UPGRADES = {
-  battery: { name: 'BIGGER BATTERY', price: 450, scale: 1.35, blurb: 'A third more boost in the tank.' },
-  tyres: { name: 'GRIPPIER TYRES', price: 350, scale: 1.14, blurb: 'Holds the corner a little longer.' },
+  battery: { name: '대용량 배터리', price: 450, scale: 1.35, blurb: '부스트 탱크가 3분의 1 늘어납니다.' },
+  tyres: { name: '접지력 좋은 타이어', price: 350, scale: 1.14, blurb: '코너를 조금 더 오래 버팁니다.' },
 } as const;
 
 /** Wide vehicles in tight places, and how quietly a small one passes. */
@@ -578,7 +578,7 @@ export const COURIER = {
   /** Turn rate of the courier (rad/s). */
   turn: 5,
   /** Shown on the radar and in the offer. */
-  name: 'THE COURIER MATE',
+  name: '배달 라이더',
   /** A plain box: a palette colour, no text, no livery. */
   box: PALETTE.concrete,
   loop: STAGE.courierLoop,
@@ -596,7 +596,7 @@ export const SHOPS = {
   vape: {
     price: 45,
     slots: 2,
-    flavours: ['OXFORD MIST', 'KERB BERRY', 'UNIDENTIFIED FOG'] as readonly string[],
+    flavours: ['옥스퍼드 미스트', '커브 베리', '정체불명의 안개'] as readonly string[],
     /** A puff helps, mildly, for a while. Then it does not. */
     buff: { time: 10, speed: 1.14, accel: 1.25 },
     cough: { time: 5, speed: 0.7, accel: 0.6 },
@@ -608,9 +608,9 @@ export const SHOPS = {
 /** The bag: phones are only worth anything once they are stashed or sold. */
 export const CARRY = {
   tiers: {
-    battered: { weight: 0.28, value: 5, label: 'ANADROID' },
-    standard: { weight: 0.52, value: 100, label: 'ORCHID' },
-    flagship: { weight: 0.2, value: 220, label: 'ORCHID PRO' },
+    battered: { weight: 0.28, value: 5, label: '아나드로이드' },
+    standard: { weight: 0.52, value: 100, label: '오키드' },
+    flagship: { weight: 0.2, value: 220, label: '오키드 프로' },
   },
   /** No limit, but a big bag shows: from `noticed` phones witnesses see further, from `heavy` it slows you and draws Ned. */
   noticed: 5,
@@ -1023,11 +1023,11 @@ export const OUTFITS = {
   /** Seconds a change of outfit keeps the description out of date (the same as the delivery jacket). */
   wearDisguise: 45,
   list: [
-    { id: 'hoodie', name: 'Hoodie, grey, plain', price: 30, colour: PALETTE.granite },
-    { id: 'waxed', name: 'Waxed jacket, moss', price: 55, colour: PALETTE.leafDark },
-    { id: 'puffer', name: 'Puffer jacket, brick', price: 75, colour: PALETTE.clay },
-    { id: 'bomber', name: 'Bomber jacket, pillar box', price: 95, colour: PALETTE.kioskRed },
-    { id: 'coat', name: 'Overcoat, oatmeal', price: 120, colour: PALETTE.stockPale },
+    { id: 'hoodie', name: '후드티, 회색, 무지', price: 30, colour: PALETTE.granite },
+    { id: 'waxed', name: '왁스 재킷, 이끼색', price: 55, colour: PALETTE.leafDark },
+    { id: 'puffer', name: '패딩 재킷, 벽돌색', price: 75, colour: PALETTE.clay },
+    { id: 'bomber', name: '보머 재킷, 우체통 빨강', price: 95, colour: PALETTE.kioskRed },
+    { id: 'coat', name: '오버코트, 오트밀색', price: 120, colour: PALETTE.stockPale },
   ],
 } as const;
 

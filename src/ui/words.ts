@@ -21,47 +21,47 @@ export function onAir(hours: number): string {
 /** The line on the busted screen. A ride that ends in hospital is not a bust, and says what it cost. */
 export function bustedDetail(e: Extract<GameEvent, { type: 'busted' }>, cash: number): string {
   if (e.how === 'hospital') {
-    const fine = e.fine > 0 ? `A fine of £${e.fine} has been taken from the bank. £${cash} remains.` : 'There was no fine, as there was nothing to take.';
-    return `The rider has been taken to hospital. The phones have been taken into care. ${fine}`;
+    const fine = e.fine > 0 ? `은행에서 £${e.fine}의 벌금을 가져갔습니다. £${cash}이 남았습니다.` : '가져갈 것이 없어서 벌금은 없습니다.';
+    return `라이더는 병원으로 이송되었습니다. 휴대폰은 보호 조치되었습니다. ${fine}`;
   }
-  const phones = e.lostPhones === 0 ? 'No phones' : e.lostPhones === 1 ? 'One phone' : `${e.lostPhones} phones`;
-  return `Busted. ${phones} returned to the public${e.lostValue > 0 ? ` (£${e.lostValue})` : ''}. The £${cash} in the bank is safe.`;
+  const phones = e.lostPhones === 0 ? '휴대폰 0대' : e.lostPhones === 1 ? '휴대폰 1대' : `휴대폰 ${e.lostPhones}대`;
+  return `붙잡혔습니다. ${phones}를 주인에게 돌려주었습니다${e.lostValue > 0 ? ` (£${e.lostValue})` : ''}. 은행에 있는 £${cash}은 안전합니다.`;
 }
 
 /** Who made the arrest, or what put the rider in hospital (FB-1211-11). */
 export function caughtHow(e: Extract<GameEvent, { type: 'busted' }>): string {
   if (e.how === 'hospital') {
-    const what: Record<string, string> = { traffic: 'Traffic', hero: 'A have-a-go hero', patrol: 'The Patrol', dog: 'The dog', wall: 'A wall' };
-    return `${what[e.by ?? 'wall'] ?? 'A wall'} put the rider down`;
+    const what: Record<string, string> = { traffic: '차량', hero: '용감한 시민', patrol: '패트롤', dog: '개', wall: '벽' };
+    return `${what[e.by ?? 'wall'] ?? '벽'} 때문에 라이더가 넘어졌습니다`;
   }
-  const who: Record<string, string> = { foot: 'An officer on foot', moped: 'A Patrol moped', car: 'A Patrol car', dog: 'The dog' };
-  return `${who[e.by ?? 'foot'] ?? 'An officer on foot'} made the arrest`;
+  const who: Record<string, string> = { foot: '도보 경찰관', moped: '패트롤 오토바이', car: '패트롤 차량', dog: '개' };
+  return `${who[e.by ?? 'foot'] ?? '도보 경찰관'}에게 붙잡혔습니다`;
 }
 
 /** The lines under a result: what was done, the best of it, and how it ended. */
 export function runSummary(s: RunStats): string[] {
   const lines: string[] = [];
-  const phones = s.taken === 0 ? 'No phones taken' : s.taken === 1 ? 'One phone taken' : `${s.taken} phones taken`;
-  lines.push(`${phones}, £${s.banked} banked`);
+  const phones = s.taken === 0 ? '가져온 휴대폰 없음' : s.taken === 1 ? '휴대폰 1대' : `휴대폰 ${s.taken}대`;
+  lines.push(`${phones}, £${s.banked} 맡김`);
   const moments: string[] = [];
-  if (s.best) moments.push(`${/^[AEIOU]/.test(CARRY.tiers[s.best.tier].label) ? 'an' : 'a'} ${titled(CARRY.tiers[s.best.tier].label)} worth £${s.best.gain}`);
-  if (s.longest >= 3) moments.push(`${s.longest} in a row`);
-  if (moments.length > 0) lines.push(`Best moment: ${moments.join(', and ')}`);
-  if (s.topStars > 0) lines.push(`Most wanted: ${s.topStars} star${s.topStars === 1 ? '' : 's'}`);
+  if (s.best) moments.push(`${titled(CARRY.tiers[s.best.tier].label)} £${s.best.gain}어치`);
+  if (s.longest >= 3) moments.push(`${s.longest}연속`);
+  if (moments.length > 0) lines.push(`최고의 순간: ${moments.join(', ')}`);
+  if (s.topStars > 0) lines.push(`최고 수배: 별 ${s.topStars}개`);
   if (s.lastBust) {
-    const lost = s.lastBust.lostPhones === 0 ? 'nothing lost' : `${s.lastBust.lostPhones === 1 ? 'one phone' : `${s.lastBust.lostPhones} phones`} lost${s.lastBust.lostValue > 0 ? ` (£${s.lastBust.lostValue})` : ''}`;
-    lines.push(`${caughtHow(s.lastBust)}, ${lost}${s.lastBust.fine > 0 ? `, fined £${s.lastBust.fine}` : ''}`);
+    const lost = s.lastBust.lostPhones === 0 ? '잃은 것 없음' : `${s.lastBust.lostPhones === 1 ? '휴대폰 1대' : `휴대폰 ${s.lastBust.lostPhones}대`} 잃음${s.lastBust.lostValue > 0 ? ` (£${s.lastBust.lostValue})` : ''}`;
+    lines.push(`${caughtHow(s.lastBust)}, ${lost}${s.lastBust.fine > 0 ? `, £${s.lastBust.fine} 벌금` : ''}`);
   }
   return lines;
 }
 
 /** STUNTS: what was just done, as it would be read out. */
 export function turnWords(trick: 'backflip' | 'frontflip' | 'spin', turns: number): string {
-  const what = trick === 'spin' ? 'full turn' : trick === 'backflip' ? 'backward somersault' : 'forward somersault';
-  return turns === 1 ? `A ${what}` : `A ${what}, ${turns === 2 ? 'twice' : `${turns} times`}`;
+  const what = trick === 'spin' ? '한 바퀴 회전' : trick === 'backflip' ? '뒤로 한 바퀴' : '앞으로 한 바퀴';
+  return turns === 1 ? what : `${what}, ${turns === 2 ? '두 번' : `${turns}번`}`;
 }
 
-const phones = (n: number): string => (n === 1 ? '1 phone' : `${n} phones`);
+const phones = (n: number): string => (n === 1 ? '휴대폰 1대' : `휴대폰 ${n}대`);
 
 const USE_ICONS = {
   stash: 'M12 2.5V12M8 8.5L12 12.5L16 8.5M5 11H3.5V21H20.5V11H19',
@@ -75,38 +75,38 @@ const USE_ICONS = {
 export function useButton(o: { id: string; label: string }): { word: string; icon: string } {
   const [kind] = o.id.split(':');
   const cost = /£\d+/.exec(o.label)?.[0];
-  if (kind === 'stash') return { word: `Stash ${/\d+/.exec(o.label)?.[0] ?? ''}`.trim(), icon: USE_ICONS.stash };
-  if (kind === 'food') return { word: `Eat ${cost ?? ''}`.trim(), icon: USE_ICONS.food };
-  if (kind === 'shop') return { word: 'Shop', icon: USE_ICONS.shop };
-  if (kind === 'wash') return { word: 'Wash', icon: USE_ICONS.wash };
-  return { word: 'Go down', icon: USE_ICONS.down };
+  if (kind === 'stash') return { word: `맡기기 ${/\d+/.exec(o.label)?.[0] ?? ''}`.trim(), icon: USE_ICONS.stash };
+  if (kind === 'food') return { word: `먹기 ${cost ?? ''}`.trim(), icon: USE_ICONS.food };
+  if (kind === 'shop') return { word: '상점', icon: USE_ICONS.shop };
+  if (kind === 'wash') return { word: '씻기', icon: USE_ICONS.wash };
+  return { word: '내려가기', icon: USE_ICONS.down };
 }
 
 /** VERSUS: this rider is off, by whom, and what it cost. */
 export function rammedWords(e: Extract<GameEvent, { type: 'rammed' }>): string {
-  if (!e.by) return `Your own banana skin. ${phones(e.phones)} on the road`;
-  if (e.what === 'banana') return `${e.by}’s banana skin. You are off`;
-  if (e.what === 'ball') return `Bowled by ${e.by}`;
-  if (e.what === 'horn') return `${e.by}’s air horn. You are off`;
-  if (e.what === 'vest') return `${e.by} is in hi-vis. You are off`;
-  if (e.how === 'head') return `Head-on with ${e.by}. Both off`;
-  return e.taken > 0 ? `${e.by} knocked you off and took ${phones(e.taken)}` : `${e.by} knocked you off`;
+  if (!e.by) return `내 바나나 껍질. 도로에 ${phones(e.phones)}`;
+  if (e.what === 'banana') return `${e.by}의 바나나 껍질. 넘어졌습니다`;
+  if (e.what === 'ball') return `${e.by}에게 얻어맞았습니다`;
+  if (e.what === 'horn') return `${e.by}의 에어 혼. 넘어졌습니다`;
+  if (e.what === 'vest') return `${e.by}는 형광 조끼를 입었습니다. 넘어졌습니다`;
+  if (e.how === 'head') return `${e.by}와 정면 충돌. 둘 다 넘어졌습니다`;
+  return e.taken > 0 ? `${e.by}가 당신을 떨어뜨리고 ${phones(e.taken)}를 가져갔습니다` : `${e.by}가 당신을 떨어뜨렸습니다`;
 }
 
 /** VERSUS: somebody else is, by this rider. */
 export function ramWords(e: Extract<GameEvent, { type: 'ram_landed' }>): string {
-  const how = e.how === 'turn' ? 'Turn hit. ' : e.how === 'wheelie' ? 'Wheelie hit. ' : '';
-  return e.taken > 0 ? `${how}+${phones(e.taken)} from ${e.who}` : `${how}${e.who} is off`;
+  const how = e.how === 'turn' ? '한 바퀴 타격. ' : e.how === 'wheelie' ? '한 바퀴 주행 타격. ' : '';
+  return e.taken > 0 ? `${how}${e.who}에게서 +${phones(e.taken)}` : `${how}${e.who}가 넘어졌습니다`;
 }
 
 /** VERSUS (D-045): a stunt or a thing that came to nothing, and why. */
 export function missWords(e: Extract<GameEvent, { type: 'ram_missed' }>): string {
-  if (e.why === 'up') return `No hit. ${e.who} has only just got up`;
-  if (e.why === 'vest') return `No hit. ${e.who} is in hi-vis`;
-  return e.by < 0.75 ? `Just missed ${e.who}` : `Missed ${e.who} by ${Math.round(e.by)} m`;
+  if (e.why === 'up') return `빗나감. ${e.who}는 방금 일어났습니다`;
+  if (e.why === 'vest') return `빗나감. ${e.who}는 형광 조끼를 입었습니다`;
+  return e.by < 0.75 ? `${e.who}를 아슬아슬하게 놓쳤습니다` : `${e.who}를 ${Math.round(e.by)}m 차이로 놓쳤습니다`;
 }
 
 /** VERSUS (D-045): phones gone out of the bag without a fall. */
 export function robbedWords(e: Extract<GameEvent, { type: 'robbed' }>): string {
-  return e.what === 'bird' ? `${e.by}’s pigeon took ${phones(e.phones)}` : `${e.by}’s many hands took ${phones(e.phones)}`;
+  return e.what === 'bird' ? `${e.by}의 비둘기가 ${phones(e.phones)}를 가져갔습니다` : `${e.by}의 만인의 손이 ${phones(e.phones)}를 가져갔습니다`;
 }

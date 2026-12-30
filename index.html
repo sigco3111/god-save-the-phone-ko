@@ -1,17 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>God Save the Phone</title>
-    <meta name="description" content="A state occasion about petty theft. Free, in your browser, on a computer or a phone." />
+    <title>God Save the Phone · 한국어판</title>
+    <meta name="description" content="사소한 절도에 관한 국가적 행사. 컴퓨터와 휴대폰에서 브라우저로 무료로 즐길 수 있습니다." />
     <meta name="theme-color" content="#0b1433" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="God Save the Phone" />
-    <meta property="og:description" content="A state occasion about petty theft. Free, in your browser, on a computer or a phone." />
+    <meta property="og:title" content="God Save the Phone · 한국어판" />
+    <meta property="og:description" content="사소한 절도에 관한 국가적 행사. 컴퓨터와 휴대폰에서 브라우저로 무료로 즐길 수 있습니다." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <style>
+      /* 한국어판: 글리프가 없는 라틴 서체 뒤에 오는 한국어 서체 (Pretendard, SIL Open Font License 1.1). */
+      @font-face {
+        font-family: 'Pretendard';
+        src: url('./assets/fonts/PretendardVariable.woff2') format('woff2-variations');
+        font-weight: 100 900;
+        font-display: swap;
+      }
       :root {
         --ink: #0d0b10;
         --cream: #fff4d6;
@@ -25,8 +32,8 @@
         --news: #b80f1e;
         --gilt: #d9b65a;
         --gilt-light: #f4dc94;
-        --display: 'Gill Sans', 'Gill Sans Nova', 'Gill Sans MT', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-        --plain: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        --display: 'Gill Sans', 'Gill Sans Nova', 'Gill Sans MT', 'Helvetica Neue', Helvetica, Arial, 'Pretendard', sans-serif;
+        --plain: 'Helvetica Neue', Helvetica, Arial, 'Pretendard', sans-serif;
         /* One HUD unit: scales with the smaller side of the window. */
         --u: clamp(6.5px, 1.15vmin, 13px);
       }
@@ -2348,12 +2355,12 @@
       <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>
     </div>
     <div id="channel" class="hud play-only">
-      <span id="channel-live">LIVE</span><span id="channel-name">CIVIC ONE</span><span id="channel-place">Soho</span><span id="hud-clock">13.00</span>
+      <span id="channel-live">생방송</span><span id="channel-name">시빅 원</span><span id="channel-place">소호</span><span id="hud-clock">13.00</span>
     </div>
     <div id="hud" class="hud play-only">
-      <div class="row"><span>In the bank</span><span id="hud-score">£00000</span></div>
-      <div class="row" id="hud-bag-row" hidden><span>In the bag</span><span id="hud-phones-slot" class="none" role="img" aria-label="Phones held"><span id="hud-phones">0</span></span></div>
-      <div class="row" id="hud-interest-row" hidden><span>Patrol interest</span><span id="hud-interest">None</span><span id="hud-stars" role="img" aria-label="Wanted level 0 of 5"><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span></span></div>
+      <div class="row"><span>맡긴 돈</span><span id="hud-score">£00000</span></div>
+      <div class="row" id="hud-bag-row" hidden><span>가방</span><span id="hud-phones-slot" class="none" role="img" aria-label="보유 휴대폰"><span id="hud-phones">0</span></span></div>
+      <div class="row" id="hud-interest-row" hidden><span>패트롤 관심도</span><span id="hud-interest">없음</span><span id="hud-stars" role="img" aria-label="수배 단계 0/5"><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span></span></div>
       <div id="hud-status"></div>
       <div class="row" id="hud-combo-row" hidden><span id="hud-combo"></span><div class="bar"><div id="hud-combo-bar"></div></div></div>
       <div class="row" id="hud-goal" hidden><svg id="hud-goal-arrow" viewBox="0 0 24 24"><path d="M12 1l9 20-9-5-9 5z" /></svg><span id="hud-goal-text"></span><div class="bar"><div id="hud-goal-bar"></div></div></div>
@@ -2363,27 +2370,27 @@
     <div id="board" class="hud play-only" hidden></div>
     <div id="names" class="hud play-only" hidden></div>
     <div id="hud-hit"></div>
-    <div id="health" class="hud play-only" role="img" aria-label="Condition: Fine">
+    <div id="health" class="hud play-only" role="img" aria-label="컨디션: 양호">
       <svg viewBox="0 0 24 24"><path d="M12 21.5C5 16 1.5 12 1.5 7.7 1.5 4.6 3.9 2.5 6.7 2.5c2.1 0 4.1 1.2 5.3 3.4 1.2-2.2 3.2-3.4 5.3-3.4 2.8 0 5.2 2.1 5.2 5.2 0 4.3-3.5 8.3-10.5 13.8z" /></svg>
-      <span id="hud-condition">Fine</span>
+      <span id="hud-condition">양호</span>
       <div class="bar"><div id="hud-condition-bar"></div></div>
     </div>
-    <div id="items" class="hud play-only" role="img" aria-label="Nothing held">
+    <div id="items" class="hud play-only" role="img" aria-label="소지품 없음">
       <div class="held" id="item-now" data-key="KeyX"><img alt="" hidden /><span class="key">X</span></div>
       <div class="held" id="item-next"><img alt="" hidden /><span class="key">X</span></div>
       <span id="item-name"></span>
     </div>
     <div id="hud-bust" class="hud" hidden>
-      <span>Do keep moving</span>
+      <span>계속 움직이세요</span>
       <div class="bar"><div id="hud-bust-bar"></div></div>
     </div>
     <div id="busted" hidden>
-      <div id="busted-tag">BREAKING NEWS</div>
-      <h1 id="busted-head">It is given back</h1>
+      <div id="busted-tag">속보</div>
+      <h1 id="busted-head">돌려드립니다</h1>
       <div id="busted-detail"></div>
     </div>
-    <div id="prompt" class="hud" hidden><span class="key">E</span><span class="key">RB</span><span id="prompt-text">Take the phone</span></div>
-    <div id="use" class="hud" data-key="KeyF" hidden><img id="use-pic" alt="" hidden /><span class="key">F</span><span class="key">LB</span><span id="use-text" class="ink"></span><div class="bar"><div id="use-bar"></div></div><svg class="press" viewBox="0 0 24 24" aria-hidden="true"><path id="use-icon" d="" /></svg><b id="use-word" class="press"></b><span id="use-how" class="press">Hold</span></div>
+    <div id="prompt" class="hud" hidden><span class="key">E</span><span class="key">RB</span><span id="prompt-text">휴대폰 가져오기</span></div>
+    <div id="use" class="hud" data-key="KeyF" hidden><img id="use-pic" alt="" hidden /><span class="key">F</span><span class="key">LB</span><span id="use-text" class="ink"></span><div class="bar"><div id="use-bar"></div></div><svg class="press" viewBox="0 0 24 24" aria-hidden="true"><path id="use-icon" d="" /></svg><b id="use-word" class="press"></b><span id="use-how" class="press">길게</span></div>
     <div id="toast" class="hud ink"></div>
     <div id="snatch-pop" class="hud" hidden></div>
     <div id="mission" class="hud play-only ink">
@@ -2393,17 +2400,17 @@
       <div id="mission-timer"></div>
       <div id="mission-drop" hidden>
         <svg id="mission-arrow" viewBox="0 0 24 24"><path d="M12 1l9 20-9-5-9 5z" /></svg>
-        <span id="mission-goal">Stash</span> <span id="mission-dist"></span>
+        <span id="mission-goal">맡기기</span> <span id="mission-dist"></span>
       </div>
     </div>
     <div id="radio" class="hud ink" aria-live="polite"><b id="radio-who"></b><span id="radio-text"></span></div>
     <div id="opening" class="hud play-only"><b id="opening-head"></b><span id="opening-sub"></span></div>
     <div id="third" class="hud"><div><div id="third-head"></div><div id="third-sub"></div></div></div>
-    <div id="ticker" class="hud play-only"><b id="ticker-tag">HEADLINES</b><div id="ticker-run"><span id="ticker-text"></span></div></div>
+    <div id="ticker" class="hud play-only"><b id="ticker-tag">헤드라인</b><div id="ticker-run"><span id="ticker-text"></span></div></div>
     <div id="speedo" class="hud play-only">
       <span id="speedo-value">0</span>mph
     </div>
-    <div id="boost" class="hud ink play-only ready"><span>Boost</span><div class="bar"><div id="boost-bar"></div></div></div>
+    <div id="boost" class="hud ink play-only ready"><span>부스트</span><div class="bar"><div id="boost-bar"></div></div></div>
     <div id="brief" hidden>
       <div id="brief-card" role="status">
         <div id="brief-title"></div>
@@ -2413,20 +2420,20 @@
       </div>
     </div>
     <div id="fade" class="ink"></div>
-    <canvas id="minimap" class="hud play-only" role="img" aria-label="Radar"></canvas>
+    <canvas id="minimap" class="hud play-only" role="img" aria-label="레이더"></canvas>
     <div id="touch" hidden>
       <div id="touch-steer"></div>
-      <button type="button" id="touch-take" class="act" data-key="KeyE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5H16A1.5 1.5 0 0 1 17.5 4V20A1.5 1.5 0 0 1 16 21.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5ZM10.5 18.5H13.5" /></svg>Take</button>
-      <button type="button" id="touch-stunt" class="act" data-key="Space"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3.5" /><circle cx="18" cy="9" r="3.5" /><path d="M6 18L11 10L18 9M11 10L15 4.5H18" /></svg>Stunt</button>
-      <button type="button" id="touch-boost" class="act" data-key="ShiftLeft"><svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" pathLength="100" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12L12 5L19 12M5 19L12 12L19 19" /></svg>Boost</button>
-      <button type="button" id="touch-throw" class="gear" data-key="KeyX" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19C5 10 11 6 19 8M14.5 4L19 8L15 12.5" /></svg>Throw</button>
-      <button type="button" id="touch-vape" class="gear" data-key="KeyV" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18A4 4 0 0 1 7 10A5 5 0 0 1 16.5 8.5A4.5 4.5 0 0 1 17 18Z" /></svg>Vape</button>
-      <button type="button" id="touch-stuck" data-key="KeyR" hidden>Unstick</button>
-      <button type="button" id="touch-result" data-key="Enter" hidden>See the result</button>
-      <button type="button" id="touch-pause" data-key="KeyP" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5V19M16 5V19" /></svg></button>
+      <button type="button" id="touch-take" class="act" data-key="KeyE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5H16A1.5 1.5 0 0 1 17.5 4V20A1.5 1.5 0 0 1 16 21.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5ZM10.5 18.5H13.5" /></svg>가져오기</button>
+      <button type="button" id="touch-stunt" class="act" data-key="Space"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3.5" /><circle cx="18" cy="9" r="3.5" /><path d="M6 18L11 10L18 9M11 10L15 4.5H18" /></svg>묘기</button>
+      <button type="button" id="touch-boost" class="act" data-key="ShiftLeft"><svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" pathLength="100" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12L12 5L19 12M5 19L12 12L19 19" /></svg>부스트</button>
+      <button type="button" id="touch-throw" class="gear" data-key="KeyX" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19C5 10 11 6 19 8M14.5 4L19 8L15 12.5" /></svg>던지기</button>
+      <button type="button" id="touch-vape" class="gear" data-key="KeyV" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18A4 4 0 0 1 7 10A5 5 0 0 1 16.5 8.5A4.5 4.5 0 0 1 17 18Z" /></svg>베이프</button>
+      <button type="button" id="touch-stuck" data-key="KeyR" hidden>빠져나오기</button>
+      <button type="button" id="touch-result" data-key="Enter" hidden>결과 보기</button>
+      <button type="button" id="touch-pause" data-key="KeyP" aria-label="일시정지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5V19M16 5V19" /></svg></button>
     </div>
     <div id="menu" hidden></div>
-    <div id="loading" hidden><span>We are experiencing a short delay.</span><small>Soho will be with you presently. Here is some silence.</small><div id="loading-bar"><div id="loading-bar-fill"></div></div></div>
+    <div id="loading" hidden><span>잠시 지연되고 있습니다.</span><small>소호가 곧 도착합니다. 잠시 정적을 들려드립니다.</small><div id="loading-bar"><div id="loading-bar-fill"></div></div></div>
     <div id="boot-error" hidden></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

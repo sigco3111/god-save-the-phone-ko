@@ -173,7 +173,7 @@ export class Menus {
       bar.append(fill);
       node.append(bar, s.format ? s.format(v) : v.toFixed(1));
     } else if (item.toggle) {
-      node.append(item.toggle.get() ? 'ON' : 'OFF');
+      node.append(item.toggle.get() ? '켜짐' : '꺼짐');
     }
   }
 
@@ -217,7 +217,7 @@ export class Menus {
       b.addEventListener('click', () => this.turnTo(to));
       return b;
     };
-    tabs.append(turn('\u25c0', this.page - 1, 'Previous page'));
+    tabs.append(turn('\u25c0', this.page - 1, '이전 페이지'));
     pages.forEach((p, i) => {
       const b = node('button', i === this.page ? 'tab on' : 'tab', p.name);
       b.setAttribute('type', 'button');
@@ -225,7 +225,7 @@ export class Menus {
       b.addEventListener('click', () => this.turnTo(i));
       tabs.append(b);
     });
-    tabs.append(turn('\u25b6', this.page + 1, 'Next page'));
+    tabs.append(turn('\u25b6', this.page + 1, '다음 페이지'));
 
     const open = pages[this.page]!;
     const card = (c: HowCard, i: number): HTMLElement => {

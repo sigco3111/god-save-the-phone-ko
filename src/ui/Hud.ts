@@ -127,7 +127,7 @@ export class Hud {
     el('brief-title').textContent = card.title;
     el('brief-head').textContent = card.head;
     el('brief-text').replaceChildren(...card.keys.map(keycap), card.text);
-    el('brief-go').replaceChildren(keycap(go), 'Your turn');
+    el('brief-go').replaceChildren(keycap(go), '이제 당신 차례');
   }
 
   /** Show or hide everything that only makes sense while riding. */
@@ -193,7 +193,7 @@ export class Hud {
     if (name === null) return;
     const small = document.createElement('small');
     small.textContent = titled(name);
-    this.fade.replaceChildren('We appear to have lost the pictures.', small);
+    this.fade.replaceChildren('화면을 잃은 것 같습니다.', small);
   }
 
   updateClock(hours: number): void {
@@ -214,9 +214,9 @@ export class Hud {
       this.starShapes.forEach((s, i) => s.classList.toggle('lit', i < w.stars));
       this.interest.textContent = INTEREST[w.stars] ?? INTEREST[0];
       this.stars.classList.toggle('lost', w.stars > 0 && w.hidden);
-      this.stars.setAttribute('aria-label', `Wanted level ${w.stars} of ${this.starShapes.length}${w.hidden ? ', hidden' : ''}`);
+      this.stars.setAttribute('aria-label', `수배 단계 ${w.stars}/${this.starShapes.length}${w.hidden ? ', 숨음' : ''}`);
       this.status.className = w.hidden ? 'calm' : '';
-      this.status.textContent = w.stars === 0 ? '' : w.hidden ? 'Hidden: they cannot find the rider' : w.seen ? 'Spotted: they can see the rider' : 'Wanted: they are looking';
+      this.status.textContent = w.stars === 0 ? '' : w.hidden ? '숨음: 라이더를 찾지 못합니다' : w.seen ? '발각: 라이더가 보입니다' : '수배: 찾고 있습니다';
     }
     this.bust.hidden = bustMeter <= 0;
     this.bustBar.style.width = `${Math.min(1, bustMeter) * 100}%`;
@@ -257,7 +257,7 @@ export class Hud {
       if (src) pic.src = src;
     });
     this.itemName.textContent = held[0] ? ITEM_WORDS[held[0]].name : '';
-    this.items.setAttribute('aria-label', held.length ? `Held: ${held.map((k) => ITEM_WORDS[k].name).join(', then ')}` : 'Nothing held');
+    this.items.setAttribute('aria-label', held.length ? `소지: ${held.map((k) => ITEM_WORDS[k].name).join(', 다음 ')}` : '소지품 없음');
     // Found: it lands in its place. The older one used: the next moves up.
     if (held.length > before.length) restart(this.slots[held.length - 1]!, 'found');
     else if (held.length > 0 && held.length < before.length && held[0] === before[1] && held[0] !== before[0]) restart(this.slots[0], 'up');
@@ -325,14 +325,14 @@ export class Hud {
     if (key !== this.last) {
       this.last = key;
       this.score.textContent = `£${String(cash).padStart(5, '0')}`;
-      this.phones.textContent = s.phonesHeld > 0 ? `${s.phonesHeld}, worth £${potential}` : 'Nothing';
+      this.phones.textContent = s.phonesHeld > 0 ? `${s.phonesHeld}대, £${potential} 상당` : '없음';
       this.phoneSlot.classList.toggle('none', s.phonesHeld === 0);
-      this.combo.textContent = s.combo > 1 ? `${s.combo} in a row${s.frenzy > 1 ? `, ×${s.frenzy.toFixed(1)}` : ''}` : 'In succession';
+      this.combo.textContent = s.combo > 1 ? `${s.combo}연속${s.frenzy > 1 ? `, ×${s.frenzy.toFixed(1)}` : ''}` : '연속 중';
     }
     this.comboBar.style.width = `${s.combo > 0 ? (s.comboTimer / s.comboSpan) * 100 : 0}%`;
     this.prompt.hidden = !canSnatch;
     // Keeps its last word while it is off screen.
-    const what = tier === null ? this.promptText.textContent! : `${again ? 'And the' : 'Take the'} ${titled(CARRY.tiers[tier].label)}`;
+    const what = tier === null ? this.promptText.textContent! : `${again ? '하나 더: ' : ''}${CARRY.tiers[tier].label} 가져오기`;
     if (what !== this.promptText.textContent) this.promptText.textContent = what;
     this.prompt.classList.toggle('again', again);
     if (tier !== null) this.prompt.dataset.tier = tier;
@@ -359,7 +359,7 @@ export class Hud {
     this.comboRow.hidden = !o.combo;
     this.goal.hidden = !(o.goal && this.hasGoal);
     if (this.waiting !== null && this.advice && this.radioTimer <= 0 && this.toastTimer <= 0 && !this.third.classList.contains('show')) {
-      this.say('TIP', this.waiting);
+      this.say('안내', this.waiting);
       this.waiting = null;
     }
   }
@@ -460,7 +460,7 @@ export class Hud {
       this.tickerText.replaceChildren(...parts);
       this.tickerWidth = this.tickerText.offsetWidth;
       this.tickerAt = this.tickerRun.clientWidth * (first ? 0.3 : 0.7);
-      this.tickerTag.textContent = b.breaking ? 'BREAKING' : 'HEADLINES';
+      this.tickerTag.textContent = b.breaking ? '속보' : '헤드라인';
     }
     // FB-1211-13: one voice at a time; the ticker waits, faded, while the commentator speaks.
     this.ticker.classList.toggle('hushed', line !== null);
